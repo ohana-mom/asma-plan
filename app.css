@@ -10,3 +10,25 @@
 .asma-add-save,.asma-add-cancel{flex:1;min-height:44px;border-radius:12px;font:inherit;font-size:14px;cursor:pointer}
 .asma-add-save{background:var(--ink);color:var(--n0);border:1px solid var(--ink)}
 .asma-add-cancel{background:transparent;color:var(--asma-ink-2);border:1px solid var(--asma-line)}
+
+/* simple home: one card per thing, everything else behind the menu */
+.asma-backrow{margin:0 0 10px}
+.asma-backhome{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid var(--asma-line);border-radius:12px;background:var(--n0);color:var(--asma-ink-2);font:inherit;font-size:14.5px;cursor:pointer;touch-action:manipulation}
+.asma-home{padding:6px 0 24px}
+.asma-home-title{margin:0 0 6px;font-family:"Aref Ruqaa","Asma Kufi",serif;font-size:34px;line-height:1.2;color:var(--asma-ink)}
+.asma-home-line{margin:0 0 20px;font-size:16.5px;line-height:1.8;color:var(--asma-ink-2)}
+.asma-home-cards{display:grid;gap:12px}
+.asma-home-card{display:grid;gap:6px;width:100%;min-height:88px;padding:20px 20px;border:1px solid var(--asma-line);border-radius:var(--asma-radius);background:var(--n0);color:var(--asma-ink);font:inherit;text-align:start;cursor:pointer;touch-action:manipulation;box-shadow:0 1px 0 rgba(44,36,32,.03)}
+.asma-home-card-title{font-family:"Aref Ruqaa","Asma Kufi",serif;font-size:24px;line-height:1.25;color:var(--asma-ink)}
+.asma-home-card-note{font-size:14.5px;line-height:1.6;color:var(--asma-ink-2)}
+.asma-menu{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--asma-line);border-radius:12px;background:var(--n0);color:var(--asma-ink);cursor:pointer;touch-action:manipulation}
+.asma-drawer{position:fixed;inset:0;z-index:9000}
+.asma-drawer-scrim{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:rgba(44,36,32,.32);cursor:pointer}
+.asma-drawer-panel{position:absolute;inset-block:0;inset-inline-start:0;width:min(84vw,320px);display:flex;flex-direction:column;gap:4px;padding:14px 14px calc(18px + env(safe-area-inset-bottom));background:var(--n0);border-inline-end:1px solid var(--asma-line);box-shadow:0 0 40px rgba(44,36,32,.14);overflow-y:auto;box-sizing:border-box}
+.asma-drawer-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 4px 10px;margin-bottom:8px;border-bottom:1px solid var(--asma-line)}
+.asma-drawer-mark{font-family:"Aref Ruqaa","Asma Kufi",serif;font-weight:700;font-size:26px;line-height:1.1;color:var(--asma-ink)}
+.asma-drawer-mark .a{color:#b4552f}
+.asma-drawer-close{width:44px;height:44px;border:0;border-radius:12px;background:transparent;color:var(--asma-ink-2);font-size:24px;line-height:1;cursor:pointer;touch-action:manipulation}
+.asma-drawer-item{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:52px;padding:12px 14px;border:1px solid transparent;border-radius:14px;background:transparent;color:var(--asma-ink);font:inherit;font-size:16.5px;text-align:start;cursor:pointer;touch-action:manipulation}
+.asma-drawer-item.is-on{background:var(--accent-wash,#f6e7d8);border-color:var(--asma-line);font-weight:700}
+.asma-drawer-item.is-on::after{content:"•";color:var(--asma-amber);font-size:18px;line-height:1}
