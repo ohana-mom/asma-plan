@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>أوهانا — أنتي العيلة</title>
+    <meta name="description" content="أوهانا، أنتي العيلة: صفحة واحدة للبيت والشغل والإيمان، خطوة كل يوم." />
+    <meta name="theme-color" content="#FBF6EE" />
+    <meta property="og:title" content="أوهانا — أنتي العيلة" />
+    <meta property="og:description" content="صفحة واحدة للبيت والشغل والإيمان، خطوة كل يوم." />
+    <meta property="og:type" content="website" />
+    <style>
+      /* the opening screen: one solid colour from the brand, the wordmark in the
+         middle, under a second. It is plain HTML and CSS so it paints before the
+         app bundle arrives, and it takes itself away even if the script never runs. */
+      @font-face {
+        font-family: "Aref Ruqaa";
+        src: url("./fonts/ruqaa-arabic.woff2") format("woff2");
+        font-weight: 700;
+        font-display: swap;
+      }
+      html, body { margin: 0; background: #f4e9d9; }
+      #splash { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center;
+                background: #f4e9d9; animation: splash-out 300ms ease 1600ms forwards; }
+      #splash .splash-mark { font-family: "Aref Ruqaa", "Asma Kufi", serif; font-size: clamp(96px, 40vw, 150px);
+                             font-weight: 700; line-height: 1.1; letter-spacing: 0; color: #2c2420;
+                             direction: rtl; white-space: nowrap; }
+      #splash .splash-alef { color: #b4552f; }
+      @keyframes splash-out { to { opacity: 0; visibility: hidden; } }
+      html[data-splash="skip"] #splash { display: none; }
+      @media (prefers-reduced-motion: reduce) { #splash { animation: none; } }
+    </style>
+    <script>
+      try { if (sessionStorage.getItem('ohana-splash')) document.documentElement.dataset.splash = 'skip'; } catch (e) {}
+    </script>
+    <link rel="preload" as="font" type="font/woff2" href="./fonts/ruqaa-arabic.woff2" crossorigin />
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="apple-touch-icon" href="./icon-180.png" />
+    <meta name="theme-color" content="#b4552f" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="OHANA" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <script type="module" crossorigin src="./app.js"></script>
+    <link rel="stylesheet" crossorigin href="./app.css">
+  </head>
+  <body>
+    <div id="splash" aria-hidden="true"><span class="splash-mark"><span class="splash-alef">أ</span>وهانا</span></div>
+    <div id="root"></div>
+    <script>
+    (function () {
+      var el = document.getElementById('splash');
+      if (!el) return;
+      if (document.documentElement.dataset.splash === 'skip') { el.parentNode.removeChild(el); return; }
+      try { sessionStorage.setItem('ohana-splash', '1'); } catch (e) {}
+      function done() { if (el && el.parentNode) el.parentNode.removeChild(el); }
+      el.addEventListener('animationend', done);
+      setTimeout(done, 2000);
+    })();
+    </script>
+    <script>
+    if ('serviceWorker' in navigator && location.protocol === 'https:') {
+      window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js').catch(function () {}); });
+    }
+  </script>
+</body>
+</html>
