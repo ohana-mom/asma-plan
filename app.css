@@ -96,3 +96,13 @@
 .asma-hint,.asma-encourage,.asma-band-line,.asma-quiz-why{text-align:start}
 .asma-first-line{text-align:start}
 .asma-band{padding-bottom:22px}
+
+/* one palette: clay, ink, cream; lockup a touch more present */
+:root{--success:#b4552f;--success-deep:#8f3f1f}
+.asma-brandbar .asma-wordmark{font-size:clamp(40px,11vw,46px)}
+.asma-brandbar .asma-tagline{font-size:clamp(14px,4vw,16px)}
+.asma-card-icon{background:var(--accent-wash,#f6e7d8)!important;border:1px solid rgba(180,85,47,.18)!important;color:#b4552f!important}
+.asma-card-icon svg{stroke:currentColor}
+.asma-card-mark{border-color:rgba(180,85,47,.32);color:#b4552f}
+.asma-card.is-done .asma-card-mark{background:#b4552f;border-color:#b4552f;color:#fff}
+.asma-toggle.is-on{background:#f6e7d8;border-color:rgba(180,85,47,.3);color:#8f3f1f}
