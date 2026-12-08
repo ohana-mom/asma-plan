@@ -131,3 +131,7 @@
 .asma-block-solo .asma-block-chev{display:flex;position:static;transform:none;color:#b4552f}
 .asma-block-solo.is-open .asma-block-chev{transform:rotate(180deg)}
 .asma-block-solo .asma-block-body{width:100%}
+
+/* drawer lockup matches the header wordmark */
+.asma-drawer-mark.asma-wordmark{display:inline-flex;align-items:baseline;font-family:"Aref Ruqaa","Asma Kufi",serif;font-weight:400;font-synthesis:none;font-size:26px;line-height:1.2;color:var(--asma-ink);background:none;-webkit-text-fill-color:currentColor}
+.asma-drawer-mark .asma-wordmark-alef{color:#b4552f}
