@@ -110,20 +110,24 @@
 .asma-wk-addbtn{min-height:38px;padding:0 12px;border:1px solid rgba(180,85,47,.3);border-radius:12px;background:#b4552f;color:#fff8ef;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer;touch-action:manipulation}
 .asma-wk-addbtn.is-ghost{align-self:flex-start;min-height:34px;padding:0 12px;font-size:13.5px;background:transparent;color:#b4552f;border-style:dashed}
 
-/* sections behind icon tiles */
-.asma-panel{display:flex;flex-direction:row;flex-wrap:wrap;gap:10px;align-items:flex-start}
+/* sections behind icon tiles: even grid, opened section below the grid */
+.asma-panel{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:10px;align-items:flex-start}
 .asma-panel>*{flex:1 1 100%;min-width:0;margin-block:0}
-.asma-panel>.asma-block{flex:0 0 auto;width:calc((100% - 20px)/3)}
-.asma-panel>.asma-block.is-open{flex:1 1 100%;width:100%}
-.asma-block{display:flex;flex-direction:column;gap:0;width:calc((100% - 20px)/3);max-width:180px;padding:0;border:0;background:none}
-.asma-block-head{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;min-height:88px;padding:12px 6px;border:1px solid #ece1d4;border-radius:18px;background:#fffaf3;color:#2c2420;font:inherit;cursor:pointer;text-align:center;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.asma-block{display:contents}
+.asma-block-head{order:1;flex:0 0 auto;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:calc((100% - 20px)/3);max-width:180px;height:96px;padding:10px 6px;border:1px solid #ece1d4;border-radius:18px;background:#fffaf3;color:#2c2420;font:inherit;cursor:pointer;text-align:center;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .asma-block-head:active{background:#f7e7d6}
-.asma-block-icon{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:13px;background:#f7e7d6;color:#b4552f}
-.asma-block-name{font-family:var(--file-font-text);font-size:12.5px;line-height:1.4;font-weight:600;color:#5c5048}
+.asma-block-icon{display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:13px;background:#f7e7d6;color:#b4552f}
+.asma-block-name{display:flex;align-items:center;justify-content:center;min-height:2.7em;font-family:var(--file-font-text);font-size:12.5px;line-height:1.35;font-weight:600;color:#5c5048}
 .asma-block-chev{display:none}
-.asma-block.is-open{width:100%;max-width:none;background:#fffaf3;border:1px solid rgba(180,85,47,.2);border-radius:18px;box-shadow:0 1px 0 rgba(44,36,32,.03)}
-.asma-block.is-open .asma-block-head{flex-direction:row;justify-content:flex-start;align-items:center;gap:10px;min-height:0;padding:12px 14px 8px;border:0;border-radius:0;background:transparent;text-align:start}
-.asma-block.is-open .asma-block-icon{width:34px;height:34px}
-.asma-block.is-open .asma-block-name{flex:1 1 auto;font-size:15px;font-weight:700;color:#2c2420}
-.asma-block.is-open .asma-block-chev{display:flex;align-items:center;color:#b4552f;transform:rotate(180deg)}
-.asma-block-body{display:flex;flex-direction:column;gap:12px;padding:0 14px 14px}
+.asma-block.is-open .asma-block-head{background:#f7e7d6;border-color:rgba(180,85,47,.42)}
+.asma-block.is-open .asma-block-icon{background:#b4552f;color:#fff8ef}
+.asma-block.is-open .asma-block-chev{display:flex;position:absolute;top:7px;inset-inline-start:7px;color:#b4552f;transform:rotate(180deg)}
+.asma-block-body{order:2;flex:1 1 100%;width:100%;display:flex;flex-direction:column;gap:12px;padding:14px 16px;background:#fffaf3;border:1px solid rgba(180,85,47,.2);border-radius:18px;box-shadow:0 1px 0 rgba(44,36,32,.03)}
+#panel-week .asma-block-head,#panel-year .asma-block-head{width:calc((100% - 10px)/2)}
+.asma-block-solo{display:block;width:100%}
+.asma-block-solo .asma-block-head{flex-direction:row;justify-content:flex-start;gap:10px;width:100%;max-width:none;height:auto;min-height:56px;padding:10px 14px;border-radius:16px;text-align:start}
+.asma-block-solo .asma-block-icon{width:34px;height:34px}
+.asma-block-solo .asma-block-name{flex:1 1 auto;justify-content:flex-start;min-height:0;font-size:14.5px;font-weight:700;color:#2c2420}
+.asma-block-solo .asma-block-chev{display:flex;position:static;transform:none;color:#b4552f}
+.asma-block-solo.is-open .asma-block-chev{transform:rotate(180deg)}
+.asma-block-solo .asma-block-body{width:100%}
