@@ -78,3 +78,21 @@
 .asma-band-visual{padding-block:0}
 .asma-band-text{padding-block:0}
 .asma-band{padding-bottom:12px}
+
+/* design pass: type scale, palette, card rhythm, one alignment edge */
+.file-card .asma-band-title,.site-page .asma-band-title{font-size:26px!important;line-height:1.4!important;font-weight:700;text-align:start}
+.asma-band-title:before{width:28px;height:3px;margin-bottom:10px}
+.asma-band-line{font-size:15.5px;line-height:1.85;color:var(--ink-2);max-width:34ch;margin:6px 0 0;text-align:start}
+.asma-band{align-items:stretch;gap:14px;padding-bottom:16px}
+.asma-band-text{text-align:start}
+.asma-band.is-new .asma-band-visual{margin-top:0}
+.asma-first-step{align-items:flex-start;text-align:start;gap:10px;padding:18px 18px 16px;border-radius:18px}
+.asma-first-step-label{font-size:12.5px;letter-spacing:0;text-align:start}
+.asma-first-step-text{font-size:17px;line-height:1.72;text-align:start}
+.asma-first-step .asma-first-cta{align-self:flex-start;margin-top:4px!important;min-height:46px;padding:0 22px}
+.asma-first-step-note{font-size:12.5px;line-height:1.6;color:var(--ink-2);text-align:start}
+.asma-tab{color:var(--asma-ink-2,#6b5f57)}
+.asma-tab[aria-selected=true]{color:#b4552f;border-bottom-color:#b4552f;font-weight:700}
+.asma-hint,.asma-encourage,.asma-band-line,.asma-quiz-why{text-align:start}
+.asma-first-line{text-align:start}
+.asma-band{padding-bottom:22px}
