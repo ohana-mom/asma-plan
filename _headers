@@ -9,3 +9,13 @@
 
 /fonts/*
   Cache-Control: public, max-age=2592000
+
+/manifest.webmanifest
+  Content-Type: application/manifest+json
+  Cache-Control: public, max-age=300, must-revalidate
+
+/sw.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+/icons/*
+  Cache-Control: public, max-age=2592000

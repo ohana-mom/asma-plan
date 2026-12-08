@@ -58,7 +58,9 @@
     </script>
     <meta name="theme-color" content="#b4552f" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-title" content="OHANA" />
+    <meta name="apple-mobile-web-app-title" content="أوهانا" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <script type="module" crossorigin src="./app.js"></script>
     <link rel="stylesheet" crossorigin href="./app.css">
@@ -76,6 +78,15 @@
       el.addEventListener('animationend', done);
       setTimeout(done, 2150);
     })();
+    </script>
+    <script>
+      /* makes the page installable as an app. The worker never serves a stale
+         app: the page, CSS and JS always come from the network when there is one. */
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () {});
+        });
+      }
     </script>
 </body>
 </html>
