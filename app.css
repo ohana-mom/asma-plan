@@ -51,3 +51,30 @@
 .asma-tab[aria-selected=true]{color:var(--olive);border-bottom-color:var(--olive);font-weight:700}
 .asma-lang:hover,.asma-theme:hover,.asma-tab:hover,.asma-back:hover,.asma-videos-tab:hover,.asma-videos-link:hover,.asma-parent-open:hover{color:var(--olive)}
 .asma-tabs.is-six{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+
+/* tighter header: mark and pill on one row, tabs right under it */
+.asma-topbar{padding-top:12px;padding-bottom:6px}
+.asma-brandbar{padding:0;margin:0}
+.asma-brandbar .asma-lockup{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:10px;row-gap:2px;width:100%}
+.asma-brandbar .asma-wordmark{font-size:clamp(30px,8.4vw,36px);line-height:1.1}
+.asma-brandbar .asma-tagline{font-size:clamp(13px,3.5vw,15px);margin:0}
+.asma-brandbar .asma-kidbtn{margin:0;margin-inline-start:auto;height:40px;padding-block:6px}
+.asma-tabs{margin-top:10px}
+.asma-band{padding-top:14px}
+.asma-topbar{padding:6px 0 4px;margin:0}
+.asma-shell,.asma-app{padding-top:0}
+.asma-tab{min-height:44px;padding-block:8px}
+.asma-band{padding-top:10px}
+.asma-band-title{margin-top:0}
+.file-card{padding-top:14px}
+.asma-brandbar{margin-top:0!important}
+.asma-tab{min-height:40px;padding-block:6px;font-size:15px}
+.asma-brandbar{padding-top:0!important;padding-bottom:6px!important;margin:0!important}
+.asma-band-visual{padding-block:8px}
+.asma-band-text{padding-block:6px}
+.asma-band-title{font-size:clamp(28px,7.4vw,32px);margin:0}
+.asma-band-line{margin-top:6px}
+.file-card{gap:10px}
+.asma-band-visual{padding-block:0}
+.asma-band-text{padding-block:0}
+.asma-band{padding-bottom:12px}
