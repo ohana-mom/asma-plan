@@ -82,7 +82,9 @@
       if (document.documentElement.dataset.splash === 'skip') { el.parentNode.removeChild(el); return; }
       try { sessionStorage.setItem('ohana-splash', '1'); } catch (e) {}
       function done() { if (el && el.parentNode) el.parentNode.removeChild(el); }
-      el.addEventListener('animationend', done);
+      /* only the splash's own fade may remove it: the mark and the tagline fire
+         their own animationend events, and those bubble up here. */
+      el.addEventListener('animationend', function (ev) { if (ev.target === el) done(); });
       setTimeout(done, 2600);
     })();
     </script>
