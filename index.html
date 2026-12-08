@@ -23,7 +23,7 @@
       #splash { position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column;
                 align-items: center; justify-content: center; box-sizing: border-box;
                 background: #fbf6ee; padding: 32px 24px;
-                animation: splash-out 300ms ease 1720ms forwards; }
+                animation: splash-out 320ms ease 2150ms forwards; }
       #splash .splash-lockup { display: flex; flex-direction: column; align-items: center; justify-content: center;
                                direction: rtl; text-align: center; max-width: 100%; }
       #splash .splash-mark { font-family: "Aref Ruqaa", "Asma Kufi", serif; font-size: clamp(72px, 34vw, 150px);
@@ -34,7 +34,7 @@
       #splash .splash-tagline { font-family: "Aref Ruqaa", "Asma Kufi", serif; color: #b4552f; font-weight: 700;
                                 font-size: clamp(26px, 8.6vw, 38px); line-height: 1.3; margin-top: 6px;
                                 direction: rtl; white-space: nowrap;
-                                animation: tag-in 480ms ease-out 1120ms both; }
+                                animation: tag-in 420ms ease-out 1150ms both; }
       @keyframes splash-out { to { opacity: 0; visibility: hidden; } }
       /* the wordmark arrives letter by letter, right to left: a soft edge slides
          across it, then the tagline rises in underneath. Nothing moves in layout,
@@ -54,7 +54,14 @@
       }
     </style>
     <script>
-      try { if (sessionStorage.getItem('ohana-splash')) document.documentElement.dataset.splash = 'skip'; } catch (e) {}
+      try {
+        /* once per session in the browser; and never inside the installed app,
+           where the phone's own launch screen already shows the full lockup */
+        var installed = window.matchMedia && window.matchMedia('(display-mode: standalone)').matches;
+        if (sessionStorage.getItem('ohana-splash') || installed || navigator.standalone) {
+          document.documentElement.dataset.splash = 'skip';
+        }
+      } catch (e) {}
     </script>
     <meta name="theme-color" content="#b4552f" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -76,7 +83,7 @@
       try { sessionStorage.setItem('ohana-splash', '1'); } catch (e) {}
       function done() { if (el && el.parentNode) el.parentNode.removeChild(el); }
       el.addEventListener('animationend', done);
-      setTimeout(done, 2150);
+      setTimeout(done, 2600);
     })();
     </script>
     <script>
@@ -84,7 +91,9 @@
          app: the page, CSS and JS always come from the network when there is one. */
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', function () {
-          navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () {});
+          navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' })
+            .then(function (r) { r.update().catch(function () {}); })
+            .catch(function () {});
         });
       }
     </script>
