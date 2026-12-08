@@ -89,10 +89,23 @@
 
 /* welcome card: the first thing she sees on يومي */
 .asma-welcome-card{display:flex;flex-direction:column;gap:10px;margin:16px 0 0;padding:26px 22px 24px;border:1px solid rgba(180,85,47,.2);border-radius:24px;background:linear-gradient(180deg,#fbf1e4 0%,#f7e7d6 100%);box-shadow:0 1px 0 rgba(44,36,32,.04);text-align:start}
-.asma-greeting{margin:0;font-size:14px;line-height:1.6;color:#8a6a52}
-.asma-welcome-line{margin:0;font-family:"Aref Ruqaa","Asma Kufi",serif;font-size:23px;line-height:1.75;color:#2c2420}
-.asma-heart{display:inline-block;margin-inline-start:6px;color:#8f3f1f;vertical-align:-2px}
-.asma-heart svg{display:block}
+.asma-greeting{margin:0;font-family:var(--file-font-text);font-size:13.5px;line-height:1.6;color:#8a6a52}
+.asma-welcome-line{margin:0;max-width:21em;font-family:var(--file-font-text);font-size:18px;font-weight:600;line-height:1.95;letter-spacing:0;color:#2c2420;text-wrap:balance}
+.asma-heart{display:inline-block;margin-inline-start:5px;color:#8f3f1f;vertical-align:-1px}
+.asma-heart svg{display:block;width:14px;height:14px}
 .asma-panel{gap:26px}
 .asma-first-step{margin:0!important;width:100%;max-width:100%;box-sizing:border-box;padding:22px 20px}
 .asma-first-step .asma-first-cta{width:100%;align-self:stretch}
+
+/* أسبوعي: her week plan and her notes */
+.asma-week-plan{width:100%;box-sizing:border-box;min-height:92px;padding:14px 16px;border:1px solid rgba(180,85,47,.22);border-radius:16px;background:#fffaf3;color:#2c2420;font:inherit;font-size:16px;line-height:1.7;resize:vertical;text-align:start}
+.asma-week-plan::placeholder{color:#a8988c}
+.asma-week-plan:focus{outline:2px solid rgba(180,85,47,.3);outline-offset:1px}
+.asma-week-plan~.asma-text-btn{display:table;margin-inline-start:0;margin-inline-end:auto;margin-top:6px;padding:6px 0;font-size:14px;text-align:start}
+.asma-wk-notes{display:flex;flex-direction:column;gap:6px;margin-top:10px;padding:12px 14px;border:1px solid #ece1d4;border-radius:16px;background:#fffaf3;text-align:start}
+.asma-wk-notes-name{font-family:var(--file-font-text);font-weight:600;font-size:15.5px;line-height:1.4;color:#2c2420}
+.asma-wk-note{margin:0;font-size:14.5px;line-height:1.65;color:#5c5048}
+.asma-wk-add{display:flex;gap:8px;align-items:center}
+.asma-wk-add .asma-input{flex:1 1 auto;min-width:0}
+.asma-wk-addbtn{min-height:38px;padding:0 12px;border:1px solid rgba(180,85,47,.3);border-radius:12px;background:#b4552f;color:#fff8ef;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer;touch-action:manipulation}
+.asma-wk-addbtn.is-ghost{align-self:flex-start;min-height:34px;padding:0 12px;font-size:13.5px;background:transparent;color:#b4552f;border-style:dashed}
