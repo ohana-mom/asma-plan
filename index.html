@@ -10,9 +10,13 @@
     <meta property="og:description" content="صفحة واحدة للبيت والشغل والإيمان، خطوة كل يوم." />
     <meta property="og:type" content="website" />
     <style>
-      /* no opening screen: the phone's own launch screen is the single opening,
-         so the page just has to be the same cream the launch screen uses. */
       html, body { margin: 0; background: #fbf6ee; }
+      /* opening screen: the lockup, bigger, while the page loads */
+      @font-face{font-family:OhanaRuqaa;src:url(./fonts/aref-ruqaa-700.woff2) format("woff2");font-weight:700;font-display:block}
+      #splash{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:#fbf6ee;transition:opacity .22s ease}
+      #splash .s-mark{font-family:OhanaRuqaa,serif;font-weight:700;font-size:clamp(84px,26vw,116px);line-height:1.05;color:#2c2420;letter-spacing:0}
+      #splash .s-a{color:#b4552f}
+      #splash .s-tag{font-family:OhanaRuqaa,serif;font-weight:700;font-size:clamp(24px,8vw,34px);line-height:1.4;color:#b4552f;margin-top:6px}
     </style>
     <meta name="theme-color" content="#b4552f" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -24,10 +28,17 @@
     <link rel="stylesheet" crossorigin href="./app.css">
   </head>
   <body>
+    <div id="splash" aria-hidden="true"><span class="s-mark"><span class="s-a">أ</span>وهانا</span><span class="s-tag">أنتي العيلة</span></div>
     <div id="root"></div>
     <script>
       /* makes the page installable as an app. The worker never serves a stale
          app: the page, CSS and JS always come from the network when there is one. */
+      window.addEventListener('load', function () {
+        var s = document.getElementById('splash');
+        if (!s) return;
+        s.style.opacity = '0';
+        setTimeout(function () { if (s.parentNode) s.parentNode.removeChild(s); }, 240);
+      });
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', function () {
           navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' })
