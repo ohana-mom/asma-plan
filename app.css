@@ -137,11 +137,11 @@
 .asma-drawer-mark .asma-wordmark-alef{color:#b4552f}
 
 /* يالا بينا نرتب اليوم */
-.asma-today-plan{display:flex;flex-direction:column;gap:10px;padding:20px;border:1px solid rgba(180,85,47,.2);border-radius:22px;background:#fffaf3}
-.asma-today-plan-title{margin:0;font-family:var(--file-font-text);font-size:19px;font-weight:700;line-height:1.5;color:#2c2420;text-align:start}
-.asma-today-plan-field{width:100%;box-sizing:border-box;min-height:96px;padding:12px 14px;border:1px solid rgba(180,85,47,.22);border-radius:14px;background:#fffdf9;color:#2c2420;font:inherit;font-size:16px;line-height:1.8;resize:vertical;text-align:start}
-.asma-today-plan-field::placeholder{color:#a8988c}
-.asma-today-plan-field:focus{outline:2px solid rgba(180,85,47,.3);outline-offset:1px}
+
+
+
+
+
 
 /* opening screen per Asma: the mark with «أنتي العيلة» small underneath, nothing enclosing them */
 .asma-brandbar .asma-lockup{flex-direction:column;flex-wrap:nowrap;align-items:flex-start;row-gap:0;column-gap:0}
@@ -178,3 +178,8 @@
 /* no box around the icon row; the icons are the boxes */
 .asma-mysug{background:transparent;border:0;border-radius:0;padding:0}
 .asma-mysug-grid{grid-template-columns:repeat(3,1fr);gap:12px}
+
+/* يومي: four tiles now, so two per row keeps the grid even */
+#panel-day .asma-block-head{width:calc((100% - 10px)/2)}
+.asma-today-note-label{font-size:13px;font-weight:600;color:#8a7f76}
+.asma-today-note{min-height:112px;background:#fffdf9}
