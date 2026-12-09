@@ -183,3 +183,7 @@
 #panel-day .asma-block-head{width:calc((100% - 10px)/2)}
 .asma-today-note-label{font-size:13px;font-weight:600;color:#8a7f76}
 .asma-today-note{min-height:112px;background:#fffdf9}
+
+/* «عيلتي» sits under the lockup, not beside it */
+.asma-brandbar .asma-lockup>*:nth-child(3){grid-column:1;grid-row:3;margin:0;margin-top:6px;justify-self:start}
+.asma-brandbar .asma-kidbtn{margin-inline-start:0}

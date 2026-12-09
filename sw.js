@@ -2,7 +2,7 @@
    Static art (fonts, icons) is cache-first. Everything the app is made of -
    the HTML, the CSS, the JS - is network-first, so a deploy is never hidden
    behind a stale cache; the cache is only the fallback when there is no network. */
-const V = 'ohana-2026-12-09-24';
+const V = 'ohana-2026-12-09-25';
 
 const CORE = [
   './', './index.html', './app.css', './app.js', './manifest.webmanifest',
