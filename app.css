@@ -150,3 +150,9 @@
 /* the suggestion link is a small quiet line at the end of the screen, not a button */
 .asma-suggest-wrap{padding-block:6px 10px}
 .asma-suggest{min-height:0;padding:5px 14px;font-size:12.5px;font-weight:600;border-radius:999px;background:transparent;border:1px solid var(--accent-line);color:var(--accent-deep);box-shadow:none}
+.asma-brandbar .asma-lockup{width:auto;flex:1 1 auto}
+/* keep «عيلتي» beside the stacked mark instead of under it */
+.asma-brandbar .asma-lockup{display:grid;grid-template-columns:auto auto;justify-content:start;align-items:center;column-gap:12px;row-gap:0;flex:none;width:auto}
+.asma-brandbar .asma-lockup>*:nth-child(1){grid-column:1;grid-row:1}
+.asma-brandbar .asma-lockup>*:nth-child(2){grid-column:1;grid-row:2}
+.asma-brandbar .asma-lockup>*:nth-child(3){grid-column:2;grid-row:1/3;margin:0}
