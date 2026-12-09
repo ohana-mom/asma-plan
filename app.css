@@ -142,3 +142,11 @@
 .asma-today-plan-field{width:100%;box-sizing:border-box;min-height:96px;padding:12px 14px;border:1px solid rgba(180,85,47,.22);border-radius:14px;background:#fffdf9;color:#2c2420;font:inherit;font-size:16px;line-height:1.8;resize:vertical;text-align:start}
 .asma-today-plan-field::placeholder{color:#a8988c}
 .asma-today-plan-field:focus{outline:2px solid rgba(180,85,47,.3);outline-offset:1px}
+
+/* opening screen per Asma: the mark with «أنتي العيلة» small underneath, nothing enclosing them */
+.asma-brandbar .asma-lockup{flex-direction:column;flex-wrap:nowrap;align-items:flex-start;row-gap:0;column-gap:0}
+.asma-brandbar .asma-wordmark{font-size:clamp(46px,12.6vw,54px);line-height:1.08}
+.asma-brandbar .asma-tagline{font-size:clamp(13px,3.6vw,15px);line-height:1.2;margin-top:0}
+/* the suggestion link is a small quiet line at the end of the screen, not a button */
+.asma-suggest-wrap{padding-block:6px 10px}
+.asma-suggest{min-height:0;padding:5px 14px;font-size:12.5px;font-weight:600;border-radius:999px;background:transparent;border:1px solid var(--accent-line);color:var(--accent-deep);box-shadow:none}
