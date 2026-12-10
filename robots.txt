@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ohana-mom.github.io/asma-plan/sitemap.xml
