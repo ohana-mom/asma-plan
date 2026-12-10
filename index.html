@@ -3,12 +3,55 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>أوهانا — أنتي العيلة</title>
-    <meta name="description" content="أوهانا، أنتي العيلة: صفحة واحدة للبيت والشغل والإيمان، خطوة كل يوم." />
+    <title>أوهانا — أنتي العيلة | خطوة كل يوم</title>
+    <meta name="description" content="أوهانا (اوهانا) صفحة واحدة تنظم يومك وأسبوعك وأهداف سنتك وإيمانك، بخطوة صغيرة كل يوم. كل اللي بتكتبيه بيتحفظ على جهازك." />
+    <link rel="canonical" href="https://ohana-mom.github.io/asma-plan/" />
     <meta name="theme-color" content="#FBF6EE" />
-    <meta property="og:title" content="أوهانا — أنتي العيلة" />
-    <meta property="og:description" content="صفحة واحدة للبيت والشغل والإيمان، خطوة كل يوم." />
+    <meta property="og:site_name" content="أوهانا" />
+    <meta property="og:title" content="أوهانا — أنتي العيلة | خطوة كل يوم" />
+    <meta property="og:description" content="صفحة واحدة للبيت والشغل والإيمان والأهداف، بخطوة صغيرة كل يوم. أوهانا — أنتي العيلة." />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://ohana-mom.github.io/asma-plan/" />
+    <meta property="og:locale" content="ar_EG" />
+    <meta property="og:image" content="https://ohana-mom.github.io/asma-plan/icons/icon-512.png" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta property="og:image:alt" content="أوهانا" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="أوهانا — أنتي العيلة" />
+    <meta name="twitter:description" content="صفحة واحدة للبيت والشغل والإيمان والأهداف، بخطوة صغيرة كل يوم." />
+    <meta name="twitter:image" content="https://ohana-mom.github.io/asma-plan/icons/icon-512.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://ohana-mom.github.io/asma-plan/#website",
+            "url": "https://ohana-mom.github.io/asma-plan/",
+            "name": "أوهانا",
+            "alternateName": ["اوهانا", "Ohana", "أوهانا مام", "أوهانا — أنتي العيلة"],
+            "inLanguage": "ar",
+            "description": "أوهانا: صفحة واحدة تنظم اليوم والأسبوع وأهداف السنة والإيمان، بخطوة صغيرة كل يوم.",
+            "publisher": { "@id": "https://ohana-mom.github.io/asma-plan/#org" }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://ohana-mom.github.io/asma-plan/#org",
+            "name": "أوهانا",
+            "alternateName": ["اوهانا", "Ohana", "أوهانا مام"],
+            "url": "https://ohana-mom.github.io/asma-plan/",
+            "description": "أوهانا — أنتي العيلة: تطبيق صفحة واحدة لترتيب اليوم والأسبوع وأهداف السنة، بخطوة صغيرة كل يوم.",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://ohana-mom.github.io/asma-plan/icons/icon-512.png",
+              "width": 512,
+              "height": 512
+            }
+          }
+        ]
+      }
+    </script>
     <style>
       html, body { margin: 0; background: #fbf6ee; }
       /* opening screen: the lockup, bigger, while the page loads */
@@ -17,6 +60,15 @@
       #splash .s-mark{font-family:OhanaRuqaa,serif;font-weight:700;font-size:clamp(84px,26vw,116px);line-height:1.05;color:#2c2420;letter-spacing:0}
       #splash .s-a{color:#b4552f}
       #splash .s-tag{font-family:OhanaRuqaa,serif;font-weight:700;font-size:clamp(24px,8vw,34px);line-height:1.4;color:#b4552f;margin-top:6px}
+      /* the real page heading: readable to a search engine before any script runs */
+      .site-head{max-width:720px;margin:0 auto;padding:16px 18px 2px;text-align:center;font-family:'Almarai','Segoe UI',system-ui,sans-serif;color:#2c2420}
+      .site-head h1{font-family:OhanaRuqaa,'Aref Ruqaa',serif;font-weight:700;font-size:clamp(23px,6.6vw,29px);line-height:1.5;margin:0}
+      .site-head .s-a{color:#b4552f}
+      .site-head p{margin:8px 0 0;font-size:15px;line-height:1.85;color:#6a5b4c}
+      .site-foot{max-width:720px;margin:16px auto 30px;padding:0 20px;text-align:center;font-family:'Almarai','Segoe UI',system-ui,sans-serif;font-size:13px;line-height:1.95;color:#6a5b4c}
+      html[data-theme=dark] body{background:#1b1410}
+      html[data-theme=dark] .site-head{color:#f7efe3}
+      html[data-theme=dark] .site-head p,html[data-theme=dark] .site-foot{color:#c9b8a5}
     </style>
     <meta name="theme-color" content="#b4552f" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -29,7 +81,12 @@
   </head>
   <body>
     <div id="splash" aria-hidden="true"><span class="s-mark"><span class="s-a">أ</span>وهانا</span><span class="s-tag">أنتي العيلة</span></div>
+    <header class="site-head">
+      <h1><span class="s-a">أ</span>وهانا</h1>
+      <p>أنتي العيلة — صفحة واحدة ترتبي بيها يومك وأسبوعك وأهداف سنتك وإيمانك، بخطوة صغيرة كل يوم.</p>
+    </header>
     <div id="root"></div>
+    <footer class="site-foot">أوهانا — خطوة كل يوم. كل اللي بتكتبيه في التطبيق بيتحفظ على جهازك إنتِ، مش على السيرفر.</footer>
     <script>
       /* makes the page installable as an app. The worker never serves a stale
          app: the page, CSS and JS always come from the network when there is one. */
