@@ -254,3 +254,9 @@
 :root[data-theme=dark] .asma-year-level{background:#33251a;border-color:rgba(239,138,84,.3);color:#f7efe3}
 .asma-skip{background:#3a2d22;color:#f7efe3}
 :root[data-theme=dark] .asma-skip{background:#2a1f17;color:#f7efe3}
+:root[data-theme=dark] .asma-block-head{background:#2a1f17;border-color:rgba(247,239,227,.16);color:#f7efe3}
+:root[data-theme=dark] .asma-block-head:active{background:#33251a}
+:root[data-theme=dark] .asma-block.is-open .asma-block-head{background:#33251a;border-color:rgba(239,138,84,.42)}
+:root[data-theme=dark] .asma-block-icon{background:#3f2519;color:#ffa878}
+:root[data-theme=dark] .asma-block.is-open .asma-block-icon{background:#ef8a54;color:#2a1f17}
+:root[data-theme=dark] .asma-block-name{color:#f7efe3}
