@@ -66,7 +66,7 @@ jobs:
 
           open(p, 'w', encoding='utf-8').write(s)
           print('patched', p, len(s))
-PYEOF
+          PYEOF
           node --check app.js && echo SYNTAX_OK
       - name: commit and push
         run: |
