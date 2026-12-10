@@ -1,0 +1,78 @@
+name: deploy-app
+on:
+  push:
+    paths:
+      - '.github/workflows/deploy-app.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: restore app.js and apply the task-list change
+        run: |
+          git checkout 3db15d1 -- app.js
+          python3 - app.js <<'PYEOF'
+          import sys
+
+          p = sys.argv[1] if len(sys.argv) > 1 else 'app.js'
+          s = open(p, encoding='utf-8').read()
+
+          comp = '''function Qz(e){return String(e==null?"":e).split(/\\r?\\n/).map(function(x){return x.trim()}).filter(function(x){return x}).map(function(x,i){return{id:"n"+i,text:x,done:!1}})}
+          function Qy(e){if(typeof e=="string")return Qz(e);return(Array.isArray(e)?e:[]).map(function(x,i){return{id:"n"+i,text:typeof x=="string"?x:(x&&typeof x.text=="string"?x.text:""),done:!!(x&&x.done===true)}}).filter(function(x){return x.text})}
+          function Qw(e){return(Array.isArray(e)?e:[]).map(function(x){return{text:x.text,done:x.done===true}})}
+          function Qx({lang:e,tasks:a,onChange:t,inputId:n,placeholder:i}){var ar=e==="ar";var d=We.useState(""),txt=d[0],setTxt=d[1];var s2=We.useState(""),duaId=s2[0],setDua=s2[1];var tr=We.useRef(0);We.useEffect(function(){return function(){clearTimeout(tr.current)}},[]);var list=Array.isArray(a)?a:[];function add(){var v=txt.trim();if(!v)return;t(list.concat([{id:"t"+Date.now().toString(36)+Math.random().toString(36).slice(2,7),text:v,done:!1}]));setTxt("")}function tick(id){var nx=list.map(function(x){return x.id===id?{id:x.id,text:x.text,done:!x.done}:x});t(nx);var hit=nx.filter(function(x){return x.id===id})[0];if(hit&&hit.done){setDua(id);clearTimeout(tr.current);tr.current=setTimeout(function(){setDua("")},2800)}else if(duaId===id){setDua("");clearTimeout(tr.current)}}function del(id){t(list.filter(function(x){return x.id!==id}))}return u.jsxs("div",{className:"asma-tasks",children:[u.jsxs("div",{className:"asma-task-add",children:[u.jsx("input",{id:n||void 0,type:"text",className:"asma-task-input",value:txt,placeholder:i||(ar?"اكتبي مهمة هنا…":"Write a task here…"),onChange:function(ev){setTxt(ev.target.value)},onKeyDown:function(ev){if(ev.key==="Enter"){ev.preventDefault();add()}}}),u.jsx("button",{type:"button",className:"asma-task-addbtn",onClick:add,disabled:!txt.trim(),"aria-label":ar?"ضيفي المهمة":"Add the task",children:u.jsx("svg",{viewBox:"0 0 24 24",width:"20",height:"20",fill:"none",stroke:"currentColor",strokeWidth:"2.2",strokeLinecap:"round",children:u.jsx("path",{d:"M12 5v14M5 12h14"})})})]}),list.length?u.jsx("ul",{className:"asma-task-list",children:list.map(function(x){return u.jsxs("li",{className:"asma-task"+(x.done?" is-done":""),children:[u.jsx("button",{type:"button",className:"asma-task-check","aria-pressed":x.done?"true":"false","aria-label":(x.done?(ar?"شيل علامة الصح عن ":"Mark not done: "):(ar?"خلصت ":"Mark done: "))+x.text,onClick:function(){tick(x.id)},children:x.done?u.jsx("svg",{viewBox:"0 0 24 24",width:"15",height:"15",fill:"none",stroke:"currentColor",strokeWidth:"3.2",strokeLinecap:"round",strokeLinejoin:"round",children:u.jsx("path",{d:"M4.8 12.6l4.6 4.6L19.4 6.6"})}):null}),u.jsxs("div",{className:"asma-task-body",children:[u.jsx("span",{className:"asma-task-text",children:x.text}),duaId===x.id?u.jsx("span",{className:"asma-task-dua",role:"status","aria-live":"polite",children:"الحمد لله الذي بنعمته تتم الصالحات"}):null]}),u.jsx("button",{type:"button",className:"asma-task-del","aria-label":(ar?"امسحي ":"Delete ")+x.text,onClick:function(){del(x.id)},children:"×"})]},x.id)})}):u.jsx("p",{className:"asma-task-empty",children:ar?"لسه مفيش مهام. اكتبي أول واحدة فوق.":"No tasks yet. Write the first one above."})]})}
+          '''
+
+          anchor = 'function Ba('
+          i = s.find(anchor)
+          assert i > 0 and s.count(anchor) == 1, 'anchor'
+          s = s[:i] + comp + s[i:]
+
+          reps = []
+
+          reps.append((
+           '(0,u.jsx)("label",{className:"asma-today-note-label",htmlFor:"today-note",children:o==="ar"?"اكتبي اللي محتاجة ترتبيه النهاردة":"Write what you want to sort out today"}),(0,u.jsx)("textarea",{id:"today-note",className:"file-field asma-today-note",rows:4,value:typeof y.note=="string"?y.note:"",placeholder:o==="ar"?"اكتبي اللي محتاجة ترتبيه النهاردة":"Write what you want to sort out today",onChange:N=>xe({...l,days:{...l.days,[c]:{...y,note:N.target.value}}})})',
+           '(0,u.jsx)("label",{className:"asma-today-note-label",htmlFor:"today-task",children:o==="ar"?"اكتبي اللي محتاجة ترتبيه النهاردة":"Write what you want to sort out today"}),(0,u.jsx)(Qx,{lang:o,inputId:"today-task",tasks:typeof y.tasks!="undefined"?Qy(y.tasks):Qy(y.note),onChange:N=>xe({...l,days:{...l.days,[c]:{...y,tasks:Qw(N)}}})})'
+          ))
+
+          reps.append((
+           '(0,u.jsx)("textarea",{className:"asma-week-plan",rows:3,value:typeof A.plan=="string"?A.plan:"",placeholder:s.weekPlanPlaceholder,"aria-label":s.weekPlanLabel,onChange:N=>X({plan:N.target.value})}),typeof A.plan=="string"&&A.plan.trim()?(0,u.jsx)("button",{type:"button",className:"asma-text-btn is-quiet",onClick:()=>X({plan:""}),children:s.weekPlanClear}):null',
+           '(0,u.jsx)(Qx,{lang:o,tasks:typeof A.tasks!="undefined"?Qy(A.tasks):Qy(A.plan),onChange:N=>X({tasks:Qw(N)})})'
+          ))
+
+          reps.append((
+           '(Array.isArray(l.notes[N.id])?l.notes[N.id]:[]).map((Y,I)=>(0,u.jsx)("p",{className:"asma-wk-note",children:Y},I)),Wk===N.id?(0,u.jsxs)("div",{className:"asma-wk-add",children:[(0,u.jsx)("input",{className:"asma-input",type:"text",value:wkText,placeholder:s.addPlaceholder,"aria-label":s.addPlaceholder,onChange:Y=>setWkText(Y.target.value),onKeyDown:Y=>{Y.key==="Enter"&&addNote(N.id)}}),(0,u.jsx)("button",{type:"button",className:"asma-wk-addbtn",onClick:()=>addNote(N.id),children:s.done})]}):(0,u.jsx)("button",{type:"button",className:"asma-wk-addbtn is-ghost",onClick:()=>{setWkText(""),setWkNote(N.id)},children:s.addNote})',
+           '(0,u.jsx)(Qx,{lang:o,tasks:Qy(l.notes[N.id]),onChange:Y=>xe({...l,notes:{...l.notes,[N.id]:Qw(Y)}})})'
+          ))
+
+          reps.append((
+           '(0,u.jsx)("textarea",{id:"mysug-"+open.id,className:"asma-mysug-field",rows:4,placeholder:L.ph,value:val[open.id]||"",onChange:function(e){var t={};t[open.id]=e.target.value;on(t)}})',
+           '(0,u.jsx)(Qx,{lang:lang,inputId:"mysug-"+open.id,tasks:Qy(val[open.id]),onChange:function(nx){var t={};t[open.id]=Qw(nx);on(t)}})'
+          ))
+
+          reps.append((
+           'var L=lang==="ar"?{t:"اقتراحاتك لكل جزء",h:"دوسي على أي جزء، وتظهر خانة الكتابة بتاعته، وهي بتتحفظ لوحدها.",ph:"اقتراحك هنا"}:{t:"Your ideas for each part",h:"Tap a part and its writing space opens; it saves by itself.",ph:"Your idea"};',
+           'var L=lang==="ar"?{t:"مهامك لكل جزء",h:"دوسي على أي جزء، واكتبي مهامك فيه. كل مهمة جنبها علامة صح، وكل حاجة بتتحفظ لوحدها.",ph:"اكتبي مهمة هنا…"}:{t:"Your tasks for each part",h:"Tap a part and add your tasks. Each one gets a check, and everything saves by itself.",ph:"Write a task here…"};'
+          ))
+
+          for old, new in reps:
+              assert s.count(old) == 1, ('replace count', s.count(old), old[:60])
+              s = s.replace(old, new)
+
+          open(p, 'w', encoding='utf-8').write(s)
+          print('patched', p, len(s))
+PYEOF
+          node --check app.js && echo SYNTAX_OK
+      - name: commit and push
+        run: |
+          git config user.name "ohana-mom"
+          git config user.email "makka2018g0@gmail.com"
+          rm -f 4-sw.js
+          git add -A
+          git commit -m "app.js: tasks with a check beside each one, and a dua when she ticks"
+          git push
