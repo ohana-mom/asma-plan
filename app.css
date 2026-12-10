@@ -260,3 +260,6 @@
 :root[data-theme=dark] .asma-block-icon{background:#3f2519;color:#ffa878}
 :root[data-theme=dark] .asma-block.is-open .asma-block-icon{background:#ef8a54;color:#2a1f17}
 :root[data-theme=dark] .asma-block-name{color:#f7efe3}
+/* placeholder in the backup box was Chrome's default grey, too faint on cream */
+.asma-backup-area::placeholder{color:#6a5b4c;opacity:1}
+:root[data-theme=dark] .asma-backup-area::placeholder{color:#c9b8a5;opacity:1}
