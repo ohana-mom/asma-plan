@@ -211,7 +211,46 @@
 .asma-task-empty{margin:0;font-size:14px;line-height:1.7;color:#6a5b4c}
 @keyframes asma-dua-in{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.asma-task-dua{animation:none}}
-/* في الوضع الليلي الكارت بيفضل فاتح، فالنص الغامق هو اللي يبان */
-:root[data-theme=dark] .file-field{color:#2e241c}
-/* الوضع الليلي: الكروت فاتحة، فالنص التوضيحي جواها يفضل غامق ومقروء */
-:root[data-theme=dark] .asma-block-body .asma-hint,:root[data-theme=dark] .asma-block-body .asma-encourage,:root[data-theme=dark] .asma-block-body .asma-today-note-label{color:#6a5b4c}
+
+/* ---------- الوضع الليلي: كل سطح بيغيّر لونه، والنص بيلف معاه ---------- */
+:root[data-theme=dark] .asma-block-body{background:#2a1f17;border-color:rgba(239,138,84,.22);box-shadow:none}
+:root[data-theme=dark] .asma-garden,:root[data-theme=dark] .asma-hard,:root[data-theme=dark] .asma-mysug,:root[data-theme=dark] .asma-mysug-tile,:root[data-theme=dark] .asma-day-tile{background:#241a14;border-color:rgba(247,239,227,.16)}
+:root[data-theme=dark] .asma-mysug-tile{color:#ffa878}
+:root[data-theme=dark] .asma-mysug-tile.is-on{background:#3f2519;border-color:#ef8a54}
+:root[data-theme=dark] .asma-mysug-ic{background:#3f2519;color:#ef8a54}
+:root[data-theme=dark] .asma-welcome-card{background:linear-gradient(180deg,#2a1f17 0%,#33251a 100%);border-color:rgba(239,138,84,.22);box-shadow:none}
+:root[data-theme=dark] .asma-tabs{background:#3a2c22}
+:root[data-theme=dark] .asma-tab{color:#c9b8a5}
+:root[data-theme=dark] .asma-tab[aria-selected=true]{background:#241a14;color:#f7efe3}
+:root[data-theme=dark] .asma-greeting,:root[data-theme=dark] .asma-welcome-line,:root[data-theme=dark] .asma-hard-title,:root[data-theme=dark] .asma-letter-label,:root[data-theme=dark] .asma-year-title,:root[data-theme=dark] .asma-wk-notes-name{color:#f7efe3}
+:root[data-theme=dark] .asma-garden-line,:root[data-theme=dark] .asma-month,:root[data-theme=dark] .asma-day-label,:root[data-theme=dark] .asma-stat-label,:root[data-theme=dark] .asma-letter-hint,:root[data-theme=dark] .asma-block-body .asma-hint,:root[data-theme=dark] .asma-block-body .asma-encourage,:root[data-theme=dark] .asma-block-body .asma-today-note-label,:root[data-theme=dark] .asma-mysug-hint,:root[data-theme=dark] .asma-add,:root[data-theme=dark] .asma-quiz .asma-hint{color:#c9b8a5}
+:root[data-theme=dark] .asma-garden-count,:root[data-theme=dark] .asma-stat-num{color:#ffa878}
+:root[data-theme=dark] .asma-field,:root[data-theme=dark] .file-field,:root[data-theme=dark] .asma-letter-input,:root[data-theme=dark] .asma-input,:root[data-theme=dark] textarea.file-field{background:#241a14;color:#f7efe3;border-color:rgba(247,239,227,.22)}
+:root[data-theme=dark] .asma-field::placeholder,:root[data-theme=dark] .file-field::placeholder,:root[data-theme=dark] .asma-input::placeholder,:root[data-theme=dark] .asma-letter-input::placeholder{color:#c9b8a5;opacity:.8}
+:root[data-theme=dark] .asma-task-input,:root[data-theme=dark] .asma-task{background:#241a14;border-color:rgba(247,239,227,.18);color:#f7efe3}
+:root[data-theme=dark] .asma-task-input{color:#f7efe3;border-color:rgba(247,239,227,.26)}
+:root[data-theme=dark] .asma-task-input::placeholder{color:#c9b8a5;opacity:.8}
+:root[data-theme=dark] .asma-task-text{color:#f7efe3}
+:root[data-theme=dark] .asma-task.is-done .asma-task-text{color:#c9b8a5}
+:root[data-theme=dark] .asma-task-check{border-color:#ef8a54;color:#241a14}
+:root[data-theme=dark] .asma-task.is-done .asma-task-check{background:#ef8a54;border-color:#ef8a54}
+:root[data-theme=dark] .asma-task-addbtn{background:#ef8a54;color:#241a14}
+:root[data-theme=dark] .asma-task-addbtn:disabled{background:#3a2c22;color:#c9b8a5}
+:root[data-theme=dark] .asma-task-del,:root[data-theme=dark] .asma-task-empty{color:#c9b8a5}
+:root[data-theme=dark] .asma-task-dua{color:#ffa878}
+/* الوضع النهاري: تباين أعلى للنص الخفيف */
+.asma-today-note-label{color:#6a5b4c}
+.asma-tab{color:#6b4b36}
+:root .asma-tab[aria-selected=true]{color:#8a3d1f}
+:root[data-theme=dark] .asma-wk-notes{background:#241a14;border-color:rgba(247,239,227,.16)}
+:root[data-theme=dark] .asma-wk-notes-name{color:#f7efe3}
+:root[data-theme=dark] .asma-month{background:#33251a;border-color:rgba(239,138,84,.28);color:#f7efe3}
+:root[data-theme=dark] .asma-streak{background:#241a14;border-color:rgba(247,239,227,.16)}
+:root[data-theme=dark] .asma-stat-label{color:#c9b8a5}
+:root[data-theme=dark] .asma-year{background:#241a14;border-color:rgba(247,239,227,.16)}
+:root[data-theme=dark] .asma-quiz{background:#241a14;border-color:rgba(247,239,227,.16)}
+:root[data-theme=dark] .asma-quiz-option{background:#2a1f17;border-color:rgba(247,239,227,.18);color:#f7efe3}
+:root[data-theme=dark] .asma-year-level{color:#c9b8a5}
+:root[data-theme=dark] .asma-year-level{background:#33251a;border-color:rgba(239,138,84,.3);color:#f7efe3}
+.asma-skip{background:#3a2d22;color:#f7efe3}
+:root[data-theme=dark] .asma-skip{background:#2a1f17;color:#f7efe3}
