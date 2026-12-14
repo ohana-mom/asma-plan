@@ -61,14 +61,17 @@
       #splash .s-a{color:#b4552f}
       #splash .s-tag{font-family:OhanaRuqaa,serif;font-weight:700;font-size:clamp(24px,8vw,34px);line-height:1.4;color:#b4552f;margin-top:6px}
       /* the real page heading: readable to a search engine before any script runs */
-      .site-head{max-width:720px;margin:0 auto;padding:12px 18px 0;text-align:center;font-family:'Almarai','Segoe UI',system-ui,sans-serif;color:#2c2420}
-      .site-head h1{font-family:OhanaRuqaa,'Aref Ruqaa',serif;font-weight:700;font-size:clamp(19px,5.4vw,23px);line-height:1.6;margin:0}
+      .site-head{max-width:720px;margin:0 auto;padding:10px 18px 0;text-align:center;font-family:'Almarai','Segoe UI',system-ui,sans-serif;color:#2c2420}
+      .site-head h1{font-family:OhanaRuqaa,'Aref Ruqaa',serif;font-weight:700;font-size:clamp(14px,3.8vw,16px);line-height:1.7;margin:0;color:#6a5b4c}
+      .site-head h1 .s-a{color:#8a3d1f}
       .site-head p{font-size:13.5px;line-height:1.75}
       .site-head .s-a{color:#b4552f}
       .site-head p{margin:8px 0 0;font-size:15px;line-height:1.85;color:#6a5b4c}
       .site-foot{max-width:720px;margin:16px auto 30px;padding:0 20px;text-align:center;font-family:'Almarai','Segoe UI',system-ui,sans-serif;font-size:13px;line-height:1.95;color:#6a5b4c}
       html[data-theme=dark] body{background:#1b1410}
       html[data-theme=dark] .site-head{color:#f7efe3}
+      html[data-theme=dark] .site-head h1{color:#c9b8a5}
+      html[data-theme=dark] .site-head h1 .s-a{color:#ffa878}
       html[data-theme=dark] .site-head p,html[data-theme=dark] .site-foot{color:#c9b8a5}
     </style>
     <meta name="theme-color" content="#b4552f" />
@@ -83,20 +86,37 @@
   <body>
     <div id="splash" aria-hidden="true"><span class="s-mark"><span class="s-a">أ</span>وهانا</span><span class="s-tag">أنتي العيلة</span></div>
     <header class="site-head">
-      <h1><span class="s-a">أ</span>وهانا أنتي العيلة</h1>
-      <p>صفحة واحدة ترتبي بيها يومك وأسبوعك وأهداف سنتك وإيمانك، بخطوة صغيرة كل يوم.</p>
+      <h1 id="site-h1"><span class="s-a">أ</span>وهانا أنتي العيلة</h1>
+      <div id="site-p">
+        <p>أهدافك الكبيرة تبدأ بخطوات صغيرة! ✨</p>
+        <p>خطتك السنوية متقسمة لأسابيع وأيام، عشان تفضلي ماشية بخطوات واضحة ومنظمة في طريقك لتحقيق النتيجة اللي بتحلمي بيها.</p>
+      </div>
     </header>
     <div id="root"></div>
-    <footer class="site-foot">أوهانا — خطوة كل يوم. كل اللي بتكتبيه في التطبيق بيتحفظ على جهازك إنتِ، مش على السيرفر.</footer>
+    <footer class="site-foot" id="site-foot">أوهانا — خطوة كل يوم. كل اللي بتكتبيه في التطبيق بيتحفظ على جهازك إنتِ، مش على السيرفر.</footer>
     <script>
-      /* the app sets its own tab title when it mounts; keep the brand phrase in place */
+      /* the app sets its own tab title when it mounts; keep the brand phrase in place,
+         and let the band at the top follow the language toggle */
       (function () {
-        var T = 'أوهانا أنتي العيلة | خطوة كل يوم';
-        function fix() { if (document.title !== T) document.title = T; }
-        try { new MutationObserver(fix).observe(document.head, { subtree: true, childList: true, characterData: true }); } catch (e) {}
-        document.addEventListener('DOMContentLoaded', fix);
-        window.addEventListener('load', fix);
-        fix();
+        var AR = { h1: '<span class="s-a">أ</span>وهانا أنتي العيلة', p: '<p>أهدافك الكبيرة تبدأ بخطوات صغيرة! ✨</p><p>خطتك السنوية متقسمة لأسابيع وأيام، عشان تفضلي ماشية بخطوات واضحة ومنظمة في طريقك لتحقيق النتيجة اللي بتحلمي بيها.</p>', foot: 'أوهانا — خطوة كل يوم. كل اللي بتكتبيه في التطبيق بيتحفظ على جهازك إنتِ، مش على السيرفر.', title: 'أوهانا أنتي العيلة | خطوة كل يوم' };
+        var EN = { h1: 'Ohana: You Are the Family', p: '<p>Your big goals start with small steps! ✨</p><p>Your year plan is split into weeks and days, so you keep moving in clear, steady steps towards the result you dream of.</p>', foot: 'Ohana, one step a day. Everything you write stays on your device, not on a server.', title: 'Ohana: You Are the Family | One step a day' };
+        function apply() {
+          var L = document.documentElement.getAttribute('lang') === 'en' ? EN : AR;
+          var h = document.getElementById('site-h1');
+          if (h && h.innerHTML !== L.h1) h.innerHTML = L.h1;
+          var p = document.getElementById('site-p');
+          if (p && p.innerHTML !== L.p) p.innerHTML = L.p;
+          var f = document.getElementById('site-foot');
+          if (f && f.textContent !== L.foot) f.textContent = L.foot;
+          if (document.title !== L.title) document.title = L.title;
+        }
+        try {
+          new MutationObserver(apply).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+          new MutationObserver(apply).observe(document.head, { subtree: true, childList: true, characterData: true });
+        } catch (e) {}
+        document.addEventListener('DOMContentLoaded', apply);
+        window.addEventListener('load', apply);
+        apply();
       })();
     </script>
     <script>
