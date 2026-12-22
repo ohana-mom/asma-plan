@@ -472,3 +472,7 @@
 .asma-gate-skip{margin-top:4px;min-height:44px;padding:0 16px;border:0;background:transparent;color:var(--asma-ink-2);font:inherit;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer;touch-action:manipulation}
 .asma-gate-start:focus-visible,.asma-gate-skip:focus-visible{outline:2px solid #a54b28;outline-offset:3px}
 :root[data-theme=dark] .asma-gate-start:focus-visible,:root[data-theme=dark] .asma-gate-skip:focus-visible{outline-color:#ffa878}
+
+/* زرار الدخول: دايرة في النص، سهم لتحت */
+.asma-gate-start.asma-gate-enter{width:64px;height:64px;min-height:64px;max-width:64px;padding:0;border-radius:50%;display:grid;place-items:center;flex:0 0 auto}
+.asma-gate-line{max-width:19em}
