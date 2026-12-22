@@ -352,7 +352,7 @@
 /* ---- 2026-12-22: section pages, شهري, name ask, hit areas ---- */
 
 /* a section opens as its own page: its icons sit at the top, nothing above them */
-:root[data-section] .site-head{display:none}
+:root[data-section]:not([data-section=day]) .site-head{display:none}
 :root[data-section]:not([data-section=day]) .asma-brandbar{display:none}
 :root[data-section]:not([data-section=day]) .asma-tabs{margin-top:14px}
 
