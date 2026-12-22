@@ -18,7 +18,7 @@
   ];
   var MIN_Y = 2026, MIN_M = 12, MAX_Y = 2027, MAX_M = 12;
 
-  var state = { y: 2027, m: 1, sel: '', groups: { eg: false, gulf: false, intl: false } };
+  var state = { y: 2027, m: 1, sel: '', calOpen: false, calTouched: false, groups: { eg: false, gulf: false, intl: false } };
   var cal = null, lst = null;
 
   function ar(v) { return String(v).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d]; }); }
@@ -44,19 +44,30 @@
   /* ============ الكلندر ============ */
   function buildCal(host) {
     host.textContent = '';
-    var card = mk('section', 'ocal');
+    var card = mk('section', 'ocal ocal-calcard' + (state.calOpen ? ' is-open' : ''));
     card.setAttribute('aria-label', 'كلندر السنة');
 
-    var head = mk('div', 'ocal-h');
+    var head = mk('button', 'ocal-lhead');
+    head.type = 'button';
+    head.setAttribute('aria-expanded', state.calOpen ? 'true' : 'false');
+    head.setAttribute('aria-controls', 'ocal-cal-body');
     var ic = mk('span', 'ocal-h-ic');
     ic.setAttribute('aria-hidden', 'true');
     ic.innerHTML = '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"></rect><path d="M8 3.5v3M16 3.5v3M3.5 10h17"></path><path d="M8.2 14h.1M12 14h.1M15.8 14h.1M8.2 17h.1M12 17h.1"></path></svg>';
-    var ht = mk('div', 'ocal-h-t');
-    ht.appendChild(mk('strong', 'ocal-title', 'كلندر السنة'));
-    ht.appendChild(mk('span', 'ocal-sub', 'مناسبات مصر والخليج والعالم في مكان واحد'));
+    var ttl = mk('span', 'ocal-lt', 'كلندر السنة');
+    var right = mk('span', 'ocal-gright');
+    var chev = mk('span', 'ocal-lchev');
+    chev.setAttribute('aria-hidden', 'true');
+    chev.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5l6 6 6-6"></path></svg>';
+    right.appendChild(chev);
     head.appendChild(ic);
-    head.appendChild(ht);
+    head.appendChild(ttl);
+    head.appendChild(right);
     card.appendChild(head);
+
+    var body = mk('div', 'ocal-cbody');
+    body.id = 'ocal-cal-body';
+    if (!state.calOpen) body.hidden = true;
 
     var nav = mk('div', 'ocal-nav');
     var prev = mk('button', 'ocal-arrow');
@@ -77,7 +88,7 @@
     nav.appendChild(prev);
     nav.appendChild(mid);
     nav.appendChild(next);
-    card.appendChild(nav);
+    body.appendChild(nav);
 
     var chips = mk('div', 'ocal-chips');
     chips.setAttribute('role', 'group');
@@ -90,15 +101,15 @@
         chips.appendChild(b);
       })(m);
     }
-    card.appendChild(chips);
+    body.appendChild(chips);
 
     var grid = mk('div', 'ocal-grid');
     grid.setAttribute('role', 'grid');
-    card.appendChild(grid);
+    body.appendChild(grid);
 
     var day = mk('div', 'ocal-day');
     day.setAttribute('aria-live', 'polite');
-    card.appendChild(day);
+    body.appendChild(day);
 
     var key = mk('div', 'ocal-key');
     var k1 = mk('span', 'ocal-key-i');
@@ -109,11 +120,29 @@
     k2.appendChild(mk('span', '', 'مناسبة'));
     key.appendChild(k1);
     key.appendChild(k2);
-    card.appendChild(key);
+    body.appendChild(key);
 
+    card.appendChild(body);
     host.appendChild(card);
 
-    cal = { prev: prev, next: next, label: label, chips: chips, grid: grid, day: day };
+    cal = { head: head, title: ttl, body: body, prev: prev, next: next, label: label, chips: chips, grid: grid, day: day };
+
+    head.addEventListener('click', function () {
+      state.calOpen = !state.calOpen;
+      if (state.calOpen && !state.calTouched) {
+        var t = new Date();
+        if (t.getFullYear() >= MIN_Y && t.getFullYear() <= MAX_Y) {
+          state.y = t.getFullYear();
+          state.m = t.getMonth() + 1;
+          state.sel = '';
+        }
+        state.calTouched = true;
+      }
+      head.setAttribute('aria-expanded', state.calOpen ? 'true' : 'false');
+      card.classList.toggle('is-open', state.calOpen);
+      body.hidden = !state.calOpen;
+      paintCal();
+    });
 
     prev.addEventListener('click', function () { step(-1); });
     next.addEventListener('click', function () { step(1); });
@@ -142,6 +171,7 @@
     if (!cal) return;
     var t = todayIso();
 
+    cal.title.textContent = 'كلندر السنة ' + ar(state.y);
     cal.label.textContent = MONTHS[state.m - 1] + ' ' + ar(state.y);
     cal.prev.disabled = (state.y === MIN_Y && state.m === MIN_M);
     cal.next.disabled = (state.y === MAX_Y && state.m === MAX_M);

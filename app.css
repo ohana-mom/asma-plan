@@ -566,3 +566,37 @@
   .ocal-row-date{min-width:56px;font-size:11.5px}
   .ocal-row-name{font-size:13px}
 }
+
+/* ===== تباين أوضح في اللايت مود — نفس بالِت أوهانا بدرجات أغمق، من غير أي hue جديد ===== */
+:root[data-theme=light], html:root:not([data-theme=dark]) {
+  --n0: #fffdf8; --n1: #f5eada; --n2: #ebdcc8; --n3: #e3d2ba;
+  --ink: #241c15; --ink-2: #574a3e;
+  --hair: rgba(46, 36, 28, .20); --hair-soft: rgba(46, 36, 28, .12);
+  --border-strong: #c9bca8;
+  --accent: #8f3f20; --accent-deep: #743013; --accent-soft: #f3e6dd;
+}
+html:root[data-theme=light] .asma-block-head,
+html:root[data-theme=light] .asma-block-body,
+html:root[data-theme=light] .asma-year,
+html:root[data-theme=light] .ocal,
+html:root[data-theme=light] .ocal-ev { border-color: #dcc9b4; }
+html:root[data-theme=light] .asma-block-head,
+html:root[data-theme=light] .asma-block-body { background: #fffdf8; }
+html:root[data-theme=light] .asma-block-name,
+html:root[data-theme=light] .asma-year-title,
+html:root[data-theme=light] .ocal-title,
+html:root[data-theme=light] .ocal-gname { color: #241c15; font-weight: 700; }
+html:root[data-theme=light] .asma-tab { color: #57493d; font-weight: 600; }
+html:root[data-theme=light] .asma-tab[aria-selected="true"],
+html:root[data-theme=light] .asma-tab.is-active { color: #743013; font-weight: 700; }
+html:root[data-theme=light] .asma-text-btn,
+html:root[data-theme=light] .asma-add { font-weight: 700; }
+html:root[data-theme=light] .asma-encourage,
+html:root[data-theme=light] .asma-hint,
+html:root[data-theme=light] .ocal-sub,
+html:root[data-theme=light] .ocal-note { color: #574a3e; }
+.ocal-calcard .ocal-lhead { gap: 10px; }
+.ocal-calcard .ocal-lt { flex: 1 1 auto; }
+.ocal-cbody{display:flex;flex-direction:column;gap:12px;padding-top:12px}
+.ocal-cbody[hidden]{display:none}
+.ocal-calcard .ocal-h-ic{width:32px;height:32px;border-radius:11px}
