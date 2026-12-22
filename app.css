@@ -443,3 +443,32 @@
 .asma-askname-save{min-height:44px}
 .asma-tabrow-more .asma-tab{min-height:44px;padding-block:10px}
 .asma-tabrow-main .asma-tab{min-height:44px}
+
+/* القائمة: كل حالة مقروءة في الوضعين */
+.asma-drawer-item{color:#2c2420;background:transparent;border-color:transparent}
+.asma-drawer-item:active{background:#f3e7d8}
+.asma-drawer-item.is-on{background:#f7e7d6;border-color:rgba(180,85,47,.24);color:#8a3d1f;font-weight:700}
+.asma-drawer-item.is-on:active{background:#f0dcc7}
+.asma-drawer-item:focus-visible{outline:2px solid #a54b28;outline-offset:2px}
+.asma-drawer-item.is-on::after{content:none}
+:root[data-theme=dark] .asma-drawer-item{color:#f7efe3}
+:root[data-theme=dark] .asma-drawer-item:active{background:#2f231a}
+:root[data-theme=dark] .asma-drawer-item.is-on{background:#3a2c22;border-color:rgba(239,138,84,.32);color:#ffa878}
+:root[data-theme=dark] .asma-drawer-item.is-on:active{background:#463427}
+:root[data-theme=dark] .asma-drawer-item:focus-visible{outline-color:#ffa878}
+
+/* شاشة البداية: باب، مش صفحة */
+.asma-gate{position:fixed;inset:0;z-index:9500;display:flex;align-items:center;justify-content:center;padding:28px 22px calc(30px + env(safe-area-inset-bottom));background:var(--n0);color:var(--asma-ink);text-align:center}
+.asma-gate-inner{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;max-width:340px}
+.asma-gate-wordmark{font-family:"Aref Ruqaa","Asma Kufi",serif;font-weight:700;font-size:clamp(46px,14vw,66px);line-height:1.1;color:var(--asma-ink)}
+.asma-gate-wordmark .asma-wordmark-alef{color:#b4552f}
+:root[data-theme=dark] .asma-gate-wordmark .asma-wordmark-alef{color:#ef8a54}
+.asma-gate-tag{font-size:15px;font-weight:600;letter-spacing:.02em;color:var(--asma-ink-2)}
+.asma-gate-line{margin:10px 0 14px;font-size:17px;line-height:1.75;font-weight:600;color:var(--asma-ink)}
+.asma-gate-start{width:100%;min-height:56px;border:0;border-radius:16px;background:#a54b28;color:#fff8ef;font:inherit;font-size:18px;font-weight:700;cursor:pointer;touch-action:manipulation}
+.asma-gate-start:active{background:#8f3f21}
+:root[data-theme=dark] .asma-gate-start{background:#ef8a54;color:#241a14}
+:root[data-theme=dark] .asma-gate-start:active{background:#e07a45}
+.asma-gate-skip{margin-top:4px;min-height:44px;padding:0 16px;border:0;background:transparent;color:var(--asma-ink-2);font:inherit;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer;touch-action:manipulation}
+.asma-gate-start:focus-visible,.asma-gate-skip:focus-visible{outline:2px solid #a54b28;outline-offset:3px}
+:root[data-theme=dark] .asma-gate-start:focus-visible,:root[data-theme=dark] .asma-gate-skip:focus-visible{outline-color:#ffa878}
