@@ -35,7 +35,7 @@ return (0,F.jsxs)("section",{className:"asma-ward"+(a?" is-done":""),children:[
 (0,F.jsxs)("div",{className:"asma-ward-head",children:[
 (0,F.jsxs)("div",{className:"asma-ward-headtext",children:[
 
-(0,F.jsx)("p",{className:"asma-ward-meta",children:meta})]}),
+(0,F.jsxs)("p",{className:"asma-ward-meta",children:[(0,F.jsx)("span",{className:"asma-ward-meta-part",children:ch?(ar?"سورة "+ch.name+" • آية "+Ze(ch.from,e)+"–"+Ze(ch.to,e):"Surah "+ch.name+" • verses "+ch.from+"-"+ch.to):""}),ch&&ch.page?(0,F.jsx)("span",{className:"asma-ward-meta-part",children:ar?"صفحة "+Ze(ch.page,e):"page "+ch.page}):null]})]}),
 tickBtn]}),
 ch?(0,F.jsx)("p",{className:"asma-ward-read",children:ar?("هاتِ مصحفك، افتحيه على صفحة "+Ze(ch.page,e)+"، واقري من آية "+Ze(ch.from,e)+" لـ"+Ze(ch.to,e)+". وبعدين دوسي «خلصت الورد»."):("Open your mushaf at page "+ch.page+", read from verse "+ch.from+" to "+ch.to+", then tap «Mark as done».")}):null,
 (0,F.jsxs)("div",{className:"asma-ward-dhikr",children:[
@@ -62,7 +62,7 @@ var groups=CATS.map(function(k){return{id:k.id,name:ar?k.ar:k.en,items:list.filt
 return (0,u.jsxs)("div",{className:"asma-pri",ref:boxRef,children:[
 (0,u.jsxs)("div",{className:"asma-pri-entry",children:[
 (0,u.jsx)("input",{className:"asma-task-input asma-pri-input",type:"text",value:txt,placeholder:ar?"اكتبي أولوية":"Write a priority",autoComplete:"off",enterKeyHint:"done",onFocus:keep,onChange:function(ev){setTxt(ev.target.value)},onKeyDown:function(ev){if(ev.key==="Enter"){ev.preventDefault();add()}}}),
-(0,u.jsx)("div",{className:"asma-exp-cats",role:"group","aria-label":ar?"نوع الأولوية":"Priority type",children:CATS.map(function(k){return (0,u.jsx)("button",{type:"button",className:"asma-exp-cat"+(cat===k.id?" is-on":""),"aria-pressed":cat===k.id,onClick:function(){setCat(k.id)},children:ar?k.ar:k.en},k.id)})}),
+(0,u.jsx)("div",{className:"asma-exp-cats",role:"group","aria-label":ar?"نوع الأولوية":"Priority type",children:CATS.map(function(k){return (0,u.jsx)("button",{type:"button",className:"asma-exp-cat"+(cat===k.id?" is-on":""),"aria-pressed":cat===k.id,onClick:function(){setCat(k.id)},children:ar?k.ar:k.en},k.id)})}),(0,u.jsx)("p",{className:"asma-pri-catline",children:(ar?"بتتحفظ تحت: ":"Saved under: ")+(function(id){for(var i=0;i<CATS.length;i++){if(CATS[i].id===id)return ar?CATS[i].ar:CATS[i].en}return ar?"تاني":"Other"})(cat)}),
 (0,u.jsxs)("button",{type:"button",className:"asma-exp-addbtn",onClick:add,disabled:!txt.trim(),"aria-label":ar?"ضيفي الأولوية":"Add the priority",children:[(0,u.jsx)("svg",{viewBox:"0 0 24 24",width:"20",height:"20",fill:"none",stroke:"currentColor",strokeWidth:"2.2",strokeLinecap:"round","aria-hidden":"true",children:(0,u.jsx)("path",{d:"M12 5v14M5 12h14"})}),(0,u.jsx)("span",{children:ar?"ضيفي":"Add"})]})]}),
 groups.length?groups.map(function(g){return (0,u.jsxs)("div",{className:"asma-pri-group",children:[
 (0,u.jsxs)("h4",{className:"asma-pri-head",children:[(0,u.jsx)("span",{children:g.name}),(0,u.jsx)("span",{className:"asma-pri-count",children:Ze(g.items.length,e)})]}),
