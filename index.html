@@ -129,6 +129,14 @@
         setTimeout(function () { if (s.parentNode) s.parentNode.removeChild(s); }, 240);
       });
       if ('serviceWorker' in navigator) {
+        var hadController = !!navigator.serviceWorker.controller;
+        var reloadedForSw = false;
+        try { reloadedForSw = sessionStorage.getItem('ohana-sw-reload') === '1'; } catch (e) {}
+        navigator.serviceWorker.addEventListener('controllerchange', function () {
+          if (!hadController || reloadedForSw) return;
+          try { sessionStorage.setItem('ohana-sw-reload', '1'); } catch (e) {}
+          location.reload();
+        });
         window.addEventListener('load', function () {
           navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' })
             .then(function (r) { r.update().catch(function () {}); })
