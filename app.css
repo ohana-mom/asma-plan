@@ -600,3 +600,18 @@ html:root[data-theme=light] .ocal-note { color: #574a3e; }
 .ocal-cbody{display:flex;flex-direction:column;gap:12px;padding-top:12px}
 .ocal-cbody[hidden]{display:none}
 .ocal-calcard .ocal-h-ic{width:32px;height:32px;border-radius:11px}
+
+
+/* ---------- أحلامك: كارت دافي ومساحة أضيق على جنب ---------- */
+.asma-block-solo{width:68%;margin-inline-end:auto}
+html:root[data-theme=light] .asma-block-solo .asma-block-head{background:#eed3ae;border-color:#cfa474}
+html:root[data-theme=light] .asma-block-solo .asma-block-body{background:#f8ecda;border-color:#dcc0a0}
+html:root[data-theme=light] .asma-block-solo .asma-block-icon{background:#8f3f20;color:#fff8ef}
+html:root[data-theme=light] .asma-block-solo .asma-block-name{color:#2e1e12}
+html:root[data-theme=light] .asma-block-solo.is-open .asma-block-head{background:#e8c9a0;border-color:#c29468}
+
+html:root .asma-block-solo .asma-block-chev,html:root .asma-block-solo.is-open .asma-block-chev{position:static;top:auto;inset-inline-start:auto;transform:none;color:#8f3f20}
+html:root .asma-block-solo.is-open .asma-block-chev{transform:rotate(180deg)}
+:root[data-theme=dark] .asma-block-solo .asma-block-chev,:root[data-theme=dark] .asma-block-solo.is-open .asma-block-chev{color:#ffa878}
+
+html:root .asma-block-solo .asma-block-body{box-sizing:border-box;max-width:100%}
