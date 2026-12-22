@@ -397,3 +397,24 @@
 :root[data-theme=dark] .asma-month-cat-name{color:#c9b8a5}
 :root[data-theme=dark] .asma-month-cat-val{color:#ffa878}
 #panel-month .asma-block-head{width:calc((100% - 10px)/2)}
+
+/* مصروفات: entry block + one clear primary add action */
+.asma-exp-entry{display:flex;flex-direction:column;gap:10px}
+.asma-exp-form{grid-template-columns:1fr}
+.asma-exp-name,.asma-exp-amt{grid-column:1 / -1;width:100%}
+.asma-exp-addbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;padding:0 18px;border:0;border-radius:14px;background:#a54b28;color:#fff8ef;font:inherit;font-size:16px;font-weight:700;cursor:pointer;touch-action:manipulation}
+.asma-exp-addbtn:disabled{background:#efe2d0;color:#8a7f76;opacity:.9;cursor:default}
+:root[data-theme=dark] .asma-exp-addbtn{background:#ef8a54;color:#241a14}
+:root[data-theme=dark] .asma-exp-addbtn:disabled{background:#3a2c22;color:#c9b8a5}
+.asma-exp-invalid{margin:0;font-size:13.5px;font-weight:600;line-height:1.5;color:#a54b28}
+:root[data-theme=dark] .asma-exp-invalid{color:#ffa878}
+
+/* أولويات الشهر: مدخل واحد واضح، ومجموعات بالفئة */
+.asma-pri{display:flex;flex-direction:column;gap:16px}
+.asma-pri-entry{display:flex;flex-direction:column;gap:10px}
+.asma-pri-input{width:100%}
+.asma-pri-group{display:flex;flex-direction:column;gap:8px}
+.asma-pri-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0;font-size:14.5px;font-weight:700;color:#8a3d1f}
+.asma-pri-count{flex:0 0 auto;font-size:12.5px;font-weight:700;color:#8a6a52;background:#f7e7d6;border-radius:999px;padding:2px 9px;font-variant-numeric:tabular-nums}
+:root[data-theme=dark] .asma-pri-head{color:#ffa878}
+:root[data-theme=dark] .asma-pri-count{color:#c9b8a5;background:#3a2c22}
