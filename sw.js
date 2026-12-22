@@ -5,7 +5,7 @@
 const V = 'ohana-2026-12-22-10';
 
 const CORE = [
-  './', './index.html', './app.css', './app.js', './manifest.webmanifest',
+  './', './index.html', './app.css', './app.js', './occasions.js', './ohana-cal.js', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png',
   './icons/maskable-512.png', './icons/apple-touch-icon.png',
   './fonts/aref-ruqaa-700.woff2', './fonts/ohana-serif-700.woff2',
@@ -45,7 +45,7 @@ self.addEventListener('fetch', function (e) {
   // the page itself: always try the network first, fall back to the cached shell
   if (r.mode === 'navigate') {
     e.respondWith(
-      fetch(r, { cache: 'no-store' }).then(function (res) {
+      fetch(r).then(function (res) {
         if (res && res.ok) { const copy = res.clone(); caches.open(V).then(function (c) { c.put('./index.html', copy); }); }
         return res;
       }).catch(function () {
@@ -71,7 +71,7 @@ self.addEventListener('fetch', function (e) {
 
   // app code and everything else: network first, cache as the offline fallback
   e.respondWith(
-    fetch(r, { cache: 'no-store' }).then(function (res) {
+    fetch(r).then(function (res) {
       if (res && res.ok) { const copy = res.clone(); caches.open(V).then(function (c) { c.put(r, copy); }); }
       return res;
     }).catch(function () { return caches.match(r); })
