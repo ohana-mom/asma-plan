@@ -18,7 +18,7 @@
   ];
   var MIN_Y = 2026, MIN_M = 12, MAX_Y = 2027, MAX_M = 12;
 
-  var state = { y: 2027, m: 1, filter: 'all', sel: '', open: false };
+  var state = { y: 2027, m: 1, sel: '', groups: { eg: false, gulf: false, intl: false } };
   var cal = null, lst = null;
 
   function ar(v) { return String(v).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d]; }); }
@@ -223,104 +223,96 @@
     return card;
   }
 
-  /* ============ القايمة ============ */
+  /* ============ القايمة: ٣ مجموعات كل واحدة تتفتح لوحدها ============ */
   function buildList(host) {
     host.textContent = '';
     var card = mk('section', 'ocal ocal-listcard');
-    card.setAttribute('aria-label', 'قايمة المناسبات');
+    card.setAttribute('aria-label', 'المناسبات');
 
-    var head = mk('button', 'ocal-lhead');
-    head.type = 'button';
-    head.setAttribute('aria-expanded', state.open ? 'true' : 'false');
-    head.setAttribute('aria-controls', 'ocal-lbody');
+    var head = mk('div', 'ocal-lh');
     var lt = mk('span', 'ocal-lt', 'المناسبات');
-    var chev = mk('span', 'ocal-lchev');
-    chev.setAttribute('aria-hidden', 'true');
-    chev.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5l6 6 6-6"></path></svg>';
     head.appendChild(lt);
-    head.appendChild(chev);
     card.appendChild(head);
 
-    var body = mk('div', 'ocal-lbody');
-    body.id = 'ocal-lbody';
-    if (!state.open) body.hidden = true;
+    var wrap = mk('div', 'ocal-groups');
+    GROUPS.forEach(function (g) {
+      var sec = mk('div', 'ocal-group' + (state.groups[g.id] ? ' is-open' : ''));
+      var btn = mk('button', 'ocal-lhead');
+      btn.type = 'button';
+      btn.setAttribute('aria-expanded', state.groups[g.id] ? 'true' : 'false');
+      btn.setAttribute('aria-controls', 'ocal-g-' + g.id);
+      btn.appendChild(mk('span', 'ocal-gname', g.name));
+      var right = mk('span', 'ocal-gright');
+      right.appendChild(mk('span', 'ocal-count', ''));
+      var chev = mk('span', 'ocal-lchev');
+      chev.setAttribute('aria-hidden', 'true');
+      chev.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5l6 6 6-6"></path></svg>';
+      right.appendChild(chev);
+      btn.appendChild(right);
+      sec.appendChild(btn);
 
-    var fchips = mk('div', 'ocal-fchips');
-    fchips.setAttribute('role', 'group');
-    fchips.setAttribute('aria-label', 'فلتر المناسبات');
-    [['all', 'الكل'], ['eg', 'مصر'], ['gulf', 'الخليج'], ['intl', 'عالمية']].forEach(function (f) {
-      var b = mk('button', 'ocal-chip', f[1]);
-      b.type = 'button';
-      b.setAttribute('data-f', f[0]);
-      b.addEventListener('click', function () { state.filter = f[0]; paint(); });
-      fchips.appendChild(b);
+      var body = mk('div', 'ocal-gbody');
+      body.id = 'ocal-g-' + g.id;
+      if (!state.groups[g.id]) body.hidden = true;
+      sec.appendChild(body);
+
+      btn.addEventListener('click', function () {
+        state.groups[g.id] = !state.groups[g.id];
+        btn.setAttribute('aria-expanded', state.groups[g.id] ? 'true' : 'false');
+        sec.classList.toggle('is-open', state.groups[g.id]);
+        body.hidden = !state.groups[g.id];
+        paintList();
+      });
+
+      wrap.appendChild(sec);
     });
-    body.appendChild(fchips);
-
-    var list = mk('div', 'ocal-list');
-    body.appendChild(list);
-    body.appendChild(mk('p', 'ocal-note', 'الكلندر بيغطي ٢٠٢٧ كامل، وباقي ٢٠٢٦ من ٢٢ ديسمبر. كل التواريخ هنا من مصادر رسمية أو موثوقة، ومصدر كل مناسبة مكتوب في تفاصيلها، والتواريخ الهجرية «متوقع» لأن الشهر بيتحدد برؤية الهلال.'));
-    card.appendChild(body);
+    card.appendChild(wrap);
+    card.appendChild(mk('p', 'ocal-note', 'الكلندر بيغطي ٢٠٢٧ كامل، وباقي ٢٠٢٦ من ٢٢ ديسمبر. كل التواريخ هنا من مصادر رسمية أو موثوقة، ومصدر كل مناسبة مكتوب في تفاصيلها، والتواريخ الهجرية «متوقع» لأن الشهر بيتحدد برؤية الهلال.'));
 
     host.appendChild(card);
-    lst = { head: head, title: lt, body: body, fchips: fchips, list: list };
-
-    head.addEventListener('click', function () {
-      state.open = !state.open;
-      head.setAttribute('aria-expanded', state.open ? 'true' : 'false');
-      card.classList.toggle('is-open', state.open);
-      if (state.open) { body.hidden = false; paintList(); } else { body.hidden = true; }
-    });
-    card.classList.toggle('is-open', state.open);
+    lst = { title: lt, groups: wrap };
   }
 
   function paintList() {
     if (!lst) return;
     var yearRows = (window.OHANA_OCCASIONS || []).filter(function (e) { return e.date.slice(0, 4) === String(state.y); });
-    lst.title.textContent = 'المناسبات (' + ar(yearRows.length) + ')';
-    if (!state.open) return;
-    for (var f = 0; f < lst.fchips.children.length; f++) {
-      var b = lst.fchips.children[f];
-      b.setAttribute('aria-pressed', b.getAttribute('data-f') === state.filter ? 'true' : 'false');
-    }
-    lst.list.textContent = '';
-    GROUPS.forEach(function (g) {
-      if (state.filter !== 'all' && state.filter !== g.id) return;
-      var rows = (window.OHANA_OCCASIONS || []).filter(function (e) {
-        return e.g === g.id && e.date.slice(0, 4) === String(state.y);
-      });
-      var box = mk('div', 'ocal-group');
-      var gh = mk('div', 'ocal-group-h');
-      gh.appendChild(mk('strong', '', g.name));
-      gh.appendChild(mk('span', 'ocal-count', ar(rows.length)));
-      box.appendChild(gh);
+    lst.title.textContent = 'المناسبات ' + ar(state.y) + ' (' + ar(yearRows.length) + ')';
+
+    [].slice.call(lst.groups.children).forEach(function (sec, i) {
+      var g = GROUPS[i];
+      var rows = yearRows.filter(function (e) { return e.g === g.id; });
+      var countEl = sec.querySelector('.ocal-count');
+      if (countEl) countEl.textContent = ar(rows.length);
+      var body = sec.querySelector('.ocal-gbody');
+      if (!body) return;
+      body.textContent = '';
+      if (!state.groups[g.id]) return;
       if (!rows.length) {
-        box.appendChild(mk('p', 'ocal-empty', 'مفيش مناسبات مسجّلة هنا في السنة دي.'));
-      } else {
-        rows.forEach(function (e) {
-          var r = mk('button', 'ocal-row');
-          r.type = 'button';
-          var p = e.date.split('-');
-          r.appendChild(mk('span', 'ocal-row-date', ar(+p[2]) + ' ' + MONTHS[+p[1] - 1]));
-          var mid = mk('span', 'ocal-row-mid');
-          mid.appendChild(mk('span', 'ocal-row-name', e.n));
-          if (e.c) mid.appendChild(mk('span', 'ocal-row-c', e.c));
-          r.appendChild(mid);
-          var tags = mk('span', 'ocal-tags');
-          if (e.k === 'off') tags.appendChild(mk('span', 'ocal-badge is-off', 'عطلة رسمية'));
-          else tags.appendChild(mk('span', 'ocal-badge', 'مناسبة'));
-          if (e.x) tags.appendChild(mk('span', 'ocal-badge is-exp', 'متوقع'));
-          r.appendChild(tags);
-          r.addEventListener('click', function () {
-            state.y = +p[0]; state.m = +p[1]; state.sel = e.date;
-            paint();
-            var host = document.getElementById('ohana-cal-mount');
-            if (host && host.scrollIntoView) host.scrollIntoView({ block: 'start', behavior: 'smooth' });
-          });
-          box.appendChild(r);
-        });
+        body.appendChild(mk('p', 'ocal-empty', 'مفيش مناسبات مسجّلة هنا في السنة دي.'));
+        return;
       }
-      lst.list.appendChild(box);
+      rows.forEach(function (e) {
+        var r = mk('button', 'ocal-row');
+        r.type = 'button';
+        var p = e.date.split('-');
+        r.appendChild(mk('span', 'ocal-row-date', ar(+p[2]) + ' ' + MONTHS[+p[1] - 1]));
+        var mid = mk('span', 'ocal-row-mid');
+        mid.appendChild(mk('span', 'ocal-row-name', e.n));
+        if (e.c) mid.appendChild(mk('span', 'ocal-row-c', e.c));
+        r.appendChild(mid);
+        var tags = mk('span', 'ocal-tags');
+        if (e.k === 'off') tags.appendChild(mk('span', 'ocal-badge is-off', 'عطلة رسمية'));
+        else tags.appendChild(mk('span', 'ocal-badge', 'مناسبة'));
+        if (e.x) tags.appendChild(mk('span', 'ocal-badge is-exp', 'متوقع'));
+        r.appendChild(tags);
+        r.addEventListener('click', function () {
+          state.y = +p[0]; state.m = +p[1]; state.sel = e.date;
+          paint();
+          var host = document.getElementById('ohana-cal-mount');
+          if (host && host.scrollIntoView) host.scrollIntoView({ block: 'start', behavior: 'smooth' });
+        });
+        body.appendChild(r);
+      });
     });
   }
 
