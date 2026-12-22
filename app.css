@@ -348,3 +348,52 @@
   .asma-exp-form{grid-template-columns:minmax(0,1fr) 160px auto}
   .asma-exp-name{grid-column:auto}
 }
+
+/* ---- 2026-12-22: section pages, شهري, name ask, hit areas ---- */
+
+/* a section opens as its own page: its icons sit at the top, nothing above them */
+:root[data-section] .site-head{display:none}
+:root[data-section]:not([data-section=day]) .asma-brandbar{display:none}
+:root[data-section]:not([data-section=day]) .asma-tabs{margin-top:14px}
+
+/* tab area: no box, four time tabs on the page, three quieter ones under a soft arc */
+:root .asma-tabs.is-seven,:root[data-theme] .asma-tabs.is-seven{display:flex;flex-direction:column;gap:0;padding:0;margin:12px 0 0;background:transparent;border:0;border-radius:0;box-shadow:none;overflow:visible}
+.asma-tabrow{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.asma-tabrow-main .asma-tab{flex:1 1 0;min-width:0;min-height:40px;padding:8px 6px;border:0;border-radius:999px;background:transparent;box-shadow:none;color:#6b4b36;font-size:15px;font-weight:500;white-space:nowrap;transition:background-color .16s ease,color .16s ease}
+.asma-tabrow-main .asma-tab[aria-selected=true]{background:#f7e7d6;color:#8a3d1f;font-weight:600;border:0;box-shadow:none}
+.asma-tabdiv{position:relative;height:11px;margin:2px 0 1px}
+.asma-tabdiv::before{content:"";position:absolute;inset:0;border-top:1px solid rgba(180,85,47,.17);border-radius:100% 100% 0 0/15px 15px 0 0}
+.asma-tabrow-more .asma-tab{flex:1 1 0;min-width:0;min-height:28px;padding:3px 6px;border:0;border-radius:999px;background:transparent;box-shadow:none;color:#8a6a52;font-size:12.75px;font-weight:500;white-space:nowrap}
+.asma-tabrow-more .asma-tab[aria-selected=true]{background:transparent;color:#8a3d1f;font-weight:600;border:0;box-shadow:none}
+:root[data-theme=dark] .asma-tabrow-main .asma-tab{color:#c9b8a5}
+:root[data-theme=dark] .asma-tabrow-main .asma-tab[aria-selected=true]{background:#3a2c22;color:#ffa878}
+:root[data-theme=dark] .asma-tabdiv::before{border-top-color:rgba(239,138,84,.18)}
+:root[data-theme=dark] .asma-tabrow-more .asma-tab{color:#c9b8a5;opacity:.78}
+:root[data-theme=dark] .asma-tabrow-more .asma-tab[aria-selected=true]{color:#ffa878;opacity:1}
+
+/* 44px hit areas everywhere, without changing how the controls look */
+.asma-task-check::after{content:"";position:absolute;inset:-8px;border-radius:50%}
+.asma-task-del::after{content:"";position:absolute;inset:-6px;border-radius:12px}
+.asma-exp-row .asma-task-del::after{inset:-8px}
+
+/* the one-time name ask: one line in the greeting, a small field, one save */
+.asma-greet-ask{display:flex;flex-direction:column;gap:7px;margin-top:2px}
+.asma-askname-row{display:flex;align-items:center;gap:8px}
+.asma-greeting-q{flex:1 1 auto;min-width:0;font-size:13.5px}
+.asma-askname-input{flex:1 1 auto;min-width:0;height:38px;padding:0 10px;box-sizing:border-box;border:1.5px solid rgba(46,36,28,.22);border-radius:10px;background:#fffdf9;color:#2e241c;font:inherit;font-size:15px;font-weight:600}
+.asma-askname-save{flex:0 0 auto;min-height:38px;padding:0 14px;border:0;border-radius:10px;background:#b4552f;color:#fff8ef;font:inherit;font-size:14px;font-weight:700;cursor:pointer;touch-action:manipulation}
+.asma-askname-save:disabled{opacity:.45;cursor:default}
+:root[data-theme=dark] .asma-askname-input{background:#241a14;border-color:rgba(247,239,227,.24);color:#f7efe3}
+:root[data-theme=dark] .asma-askname-save{background:#ef8a54;color:#241a14}
+
+/* شهري */
+.asma-month .asma-streak-2{grid-template-columns:repeat(2,1fr)}
+.asma-month .asma-stat-num{font-size:clamp(14px,4.4vw,20px);white-space:nowrap;font-variant-numeric:tabular-nums}
+.asma-month-cats{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.asma-month-cat{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;border-radius:12px;background:#fffdf9;border:1px solid rgba(46,36,28,.12);font-size:14.5px;line-height:1.6}
+.asma-month-cat-name{color:#5c5048}
+.asma-month-cat-val{font-weight:700;color:#8a3d1f;font-variant-numeric:tabular-nums;white-space:nowrap}
+:root[data-theme=dark] .asma-month-cat{background:#241a14;border-color:rgba(247,239,227,.18)}
+:root[data-theme=dark] .asma-month-cat-name{color:#c9b8a5}
+:root[data-theme=dark] .asma-month-cat-val{color:#ffa878}
+#panel-month .asma-block-head{width:calc((100% - 10px)/2)}
