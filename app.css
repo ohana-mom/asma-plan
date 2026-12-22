@@ -615,3 +615,22 @@ html:root .asma-block-solo.is-open .asma-block-chev{transform:rotate(180deg)}
 :root[data-theme=dark] .asma-block-solo .asma-block-chev,:root[data-theme=dark] .asma-block-solo.is-open .asma-block-chev{color:#ffa878}
 
 html:root .asma-block-solo .asma-block-body{box-sizing:border-box;max-width:100%}
+
+/* ---------- أهداف السنة: خانة وزرار + وقايمة ---------- */
+.asma-goals{display:flex;flex-direction:column;gap:10px}
+.asma-goals-add{display:flex;align-items:center;gap:8px}
+.asma-goals-input{flex:1 1 auto;min-width:0;box-sizing:border-box;min-height:44px;padding:10px 12px;border:1px solid var(--border-strong);border-radius:12px;background:var(--n0);color:var(--ink);font:inherit;font-size:15px}
+.asma-goals-input::placeholder{color:var(--ink-2)}
+.asma-goals-input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.asma-goals-plus{flex:0 0 auto;width:44px;height:44px;border:0;border-radius:12px;background:var(--accent);color:#fff8ef;font:inherit;font-size:24px;font-weight:700;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
+.asma-goals-plus:disabled{opacity:.4;cursor:default}
+.asma-goals-empty{margin:0;color:var(--ink-2);font-size:14px}
+.asma-goals-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.asma-goal{display:flex;align-items:center;gap:6px;padding:8px 10px;border:1px solid var(--border-strong);border-radius:12px;background:var(--n0)}
+.asma-goal-title{flex:1 1 auto;min-width:0;color:var(--ink);font-weight:600;font-size:15px;overflow-wrap:anywhere}
+.asma-goal .asma-goals-input{min-height:38px;font-size:15px}
+.asma-goal-btn{flex:0 0 auto;width:34px;height:34px;display:grid;place-items:center;padding:0;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--accent);cursor:pointer}
+.asma-goal-btn.is-quiet{color:var(--ink-2)}
+.asma-goal-btn:hover{border-color:var(--border-strong)}
+.asma-goal-confirm{flex:0 0 auto;color:var(--ink-2);font-size:13px}
+.asma-goal .asma-text-btn{flex:0 0 auto;padding:6px 10px;font-size:13px}
