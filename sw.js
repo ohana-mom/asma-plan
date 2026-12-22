@@ -2,7 +2,7 @@
    Static art (fonts, icons) is cache-first. Everything the app is made of -
    the HTML, the CSS, the JS - is network-first, so a deploy is never hidden
    behind a stale cache; the cache is only the fallback when there is no network. */
-const V = 'ohana-2026-12-22-9';
+const V = 'ohana-2026-12-22-10';
 
 const CORE = [
   './', './index.html', './app.css', './app.js', './manifest.webmanifest',
@@ -45,7 +45,7 @@ self.addEventListener('fetch', function (e) {
   // the page itself: always try the network first, fall back to the cached shell
   if (r.mode === 'navigate') {
     e.respondWith(
-      fetch(r).then(function (res) {
+      fetch(r, { cache: 'no-store' }).then(function (res) {
         if (res && res.ok) { const copy = res.clone(); caches.open(V).then(function (c) { c.put('./index.html', copy); }); }
         return res;
       }).catch(function () {
@@ -71,7 +71,7 @@ self.addEventListener('fetch', function (e) {
 
   // app code and everything else: network first, cache as the offline fallback
   e.respondWith(
-    fetch(r).then(function (res) {
+    fetch(r, { cache: 'no-store' }).then(function (res) {
       if (res && res.ok) { const copy = res.clone(); caches.open(V).then(function (c) { c.put(r, copy); }); }
       return res;
     }).catch(function () { return caches.match(r); })
