@@ -476,3 +476,13 @@
 /* زرار الدخول: دايرة في النص، سهم لتحت */
 .asma-gate-start.asma-gate-enter{width:64px;height:64px;min-height:64px;max-width:64px;padding:0;border-radius:50%;display:grid;place-items:center;flex:0 0 auto}
 .asma-gate-line{max-width:19em}
+
+/* شاشة البداية: خط المسيري، ونفس لغة الشكل الناعمة اللي في شريط الأقسام.
+   ألوان من البالِت الموجود بس: #f7e7d6 و #3a2c22 هما نفس سطح التاب المختار. */
+@font-face{font-family:"El Messiri";src:url(./fonts/elmessiri-arabic.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+.asma-gate-line{font-family:"El Messiri","Asma Sans","Noto Sans Arabic",sans-serif;font-weight:500;line-height:1.95;margin:16px 0 24px;max-width:17em}
+.asma-gate-tag{font-weight:500}
+.asma-gate-inner{gap:20px}
+.asma-gate-enter{box-shadow:0 0 0 7px light-dark(#f7e7d6,#3a2c22)}
+.asma-gate-enter svg{width:24px;height:24px;stroke-width:2}
+.asma-gate-start:focus-visible{outline-offset:9px}
