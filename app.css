@@ -489,7 +489,7 @@
 
 /* ===== كلندر السنة + قايمة المناسبات (قسم «سنوي») ===== */
 .ocal-mount{display:block;order:0;flex:1 1 100%;width:100%}
-.ocal-list-mount{order:3}
+.ocal-list-mount{order:3;margin-top:12px}
 .ocal{display:flex;flex-direction:column;gap:12px;padding:14px 14px 16px;border:1px solid var(--hair);border-radius:18px;background:var(--n0);box-shadow:var(--shadow-1)}
 .ocal-h{display:flex;align-items:center;gap:10px}
 .ocal-h-ic{flex:0 0 auto;display:grid;place-items:center;width:34px;height:34px;border-radius:12px;background:var(--accent-soft);color:var(--accent)}
@@ -530,7 +530,13 @@
 .ocal-badge.is-exp{background:transparent}
 .ocal-key{display:flex;flex-wrap:wrap;gap:12px;font-size:11px;color:var(--ink-2)}
 .ocal-key-i{display:inline-flex;align-items:center;gap:5px}
-.ocal-lh{display:flex;flex-direction:column;gap:8px;padding-top:6px;border-top:1px solid var(--hair)}
+.ocal-lhead{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:48px;padding:4px 2px;border:0;border-radius:12px;background:transparent;color:var(--ink);font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ocal-lhead:active{background:var(--n1)}
+.ocal-lchev{display:grid;place-items:center;width:28px;height:28px;flex:0 0 auto;border-radius:999px;background:var(--accent-soft);color:var(--accent);transition:transform .18s ease}
+.ocal-listcard.is-open .ocal-lchev{transform:rotate(180deg)}
+.ocal-lbody{display:flex;flex-direction:column;gap:10px;padding-top:10px;border-top:1px solid var(--hair)}
+.ocal-lbody[hidden]{display:none}
+.ocal-lh{display:flex;flex-direction:column;gap:8px}
 .ocal-lt{font-family:var(--file-font-text);font-size:14px;font-weight:700;color:var(--ink)}
 .ocal-fchips{display:flex;flex-wrap:wrap;gap:6px}
 .ocal-fchips .ocal-chip{padding:0 14px}

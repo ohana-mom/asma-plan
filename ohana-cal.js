@@ -18,7 +18,7 @@
   ];
   var MIN_Y = 2026, MIN_M = 12, MAX_Y = 2027, MAX_M = 12;
 
-  var state = { y: 2027, m: 1, filter: 'all', sel: '' };
+  var state = { y: 2027, m: 1, filter: 'all', sel: '', open: false };
   var cal = null, lst = null;
 
   function ar(v) { return String(v).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d]; }); }
@@ -229,9 +229,22 @@
     var card = mk('section', 'ocal ocal-listcard');
     card.setAttribute('aria-label', 'قايمة المناسبات');
 
-    var head = mk('div', 'ocal-lh');
-    var lt = mk('strong', 'ocal-lt', 'المناسبات');
+    var head = mk('button', 'ocal-lhead');
+    head.type = 'button';
+    head.setAttribute('aria-expanded', state.open ? 'true' : 'false');
+    head.setAttribute('aria-controls', 'ocal-lbody');
+    var lt = mk('span', 'ocal-lt', 'المناسبات');
+    var chev = mk('span', 'ocal-lchev');
+    chev.setAttribute('aria-hidden', 'true');
+    chev.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5l6 6 6-6"></path></svg>';
     head.appendChild(lt);
+    head.appendChild(chev);
+    card.appendChild(head);
+
+    var body = mk('div', 'ocal-lbody');
+    body.id = 'ocal-lbody';
+    if (!state.open) body.hidden = true;
+
     var fchips = mk('div', 'ocal-fchips');
     fchips.setAttribute('role', 'group');
     fchips.setAttribute('aria-label', 'فلتر المناسبات');
@@ -242,20 +255,30 @@
       b.addEventListener('click', function () { state.filter = f[0]; paint(); });
       fchips.appendChild(b);
     });
-    head.appendChild(fchips);
-    card.appendChild(head);
+    body.appendChild(fchips);
 
     var list = mk('div', 'ocal-list');
-    card.appendChild(list);
-    card.appendChild(mk('p', 'ocal-note', 'الكلندر بيغطي ٢٠٢٧ كامل، وباقي ٢٠٢٦ من ٢٢ ديسمبر. كل التواريخ هنا من مصادر رسمية أو موثوقة، ومصدر كل مناسبة مكتوب في تفاصيلها، والتواريخ الهجرية «متوقع» لأن الشهر بيتحدد برؤية الهلال.'));
+    body.appendChild(list);
+    body.appendChild(mk('p', 'ocal-note', 'الكلندر بيغطي ٢٠٢٧ كامل، وباقي ٢٠٢٦ من ٢٢ ديسمبر. كل التواريخ هنا من مصادر رسمية أو موثوقة، ومصدر كل مناسبة مكتوب في تفاصيلها، والتواريخ الهجرية «متوقع» لأن الشهر بيتحدد برؤية الهلال.'));
+    card.appendChild(body);
 
     host.appendChild(card);
-    lst = { title: lt, fchips: fchips, list: list };
+    lst = { head: head, title: lt, body: body, fchips: fchips, list: list };
+
+    head.addEventListener('click', function () {
+      state.open = !state.open;
+      head.setAttribute('aria-expanded', state.open ? 'true' : 'false');
+      card.classList.toggle('is-open', state.open);
+      if (state.open) { body.hidden = false; paintList(); } else { body.hidden = true; }
+    });
+    card.classList.toggle('is-open', state.open);
   }
 
   function paintList() {
     if (!lst) return;
-    lst.title.textContent = 'المناسبات ' + ar(state.y);
+    var yearRows = (window.OHANA_OCCASIONS || []).filter(function (e) { return e.date.slice(0, 4) === String(state.y); });
+    lst.title.textContent = 'المناسبات (' + ar(yearRows.length) + ')';
+    if (!state.open) return;
     for (var f = 0; f < lst.fchips.children.length; f++) {
       var b = lst.fchips.children[f];
       b.setAttribute('aria-pressed', b.getAttribute('data-f') === state.filter ? 'true' : 'false');
